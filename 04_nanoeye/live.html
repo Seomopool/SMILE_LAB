@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NanoEye live</title>
+<style>
+:root{--bg:#15191c;--panel:#1e2428;--line:#38424a;--ink:#e9eef0;--mut:#9aa8b0;--acc:#5fd0b5;--warn:#f2b45a;--bad:#ef8177}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:20px 16px}header{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin-bottom:14px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 4px}#stat{color:var(--mut)}#stat.bad{color:var(--bad)}
+.cols{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:24px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+#grid[hidden]{display:none!important}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.px{aspect-ratio:1;border:2px solid var(--line);border-radius:4px;padding:6px;font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#fff;cursor:pointer}
+.px *{pointer-events:none}.px b{font-size:clamp(15px,2.2vw,21px);font-weight:600}.px small{font-size:12px}.px.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.px:focus-visible{outline:3px solid var(--warn)}
+.px.nc{background:repeating-linear-gradient(45deg,#1b2024 0 7px,#22292e 7px 14px);color:var(--mut);cursor:default;border-style:dashed}
+.px.bad{background:#5a2b2b!important;color:#fff!important}.px .w{color:inherit;font-weight:600}
+.px{background:var(--b,#000)}
+/* to scale: 3.30 mm pitch, SFH 2704 active area 1.23 mm (37.3%), package 2.0 x 1.8 mm (60.6 x 54.5%); drawn centred */
+#grid.real{gap:0;background:var(--panel);border-radius:5px}
+#grid.real .px{position:relative;background:none!important;color:var(--mut)!important;border-color:transparent;box-shadow:none;border-width:0;padding:5px;text-align:center;align-items:center}
+#grid.real .px::before,#grid.real .px::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#grid.real .px::before{width:60.6%;height:54.5%;border:1px solid var(--line);border-radius:2px}
+#grid.real .px::after{width:37.3%;height:37.3%;background:var(--b,#000);outline:1px solid var(--line)}
+#grid.real .px.bad::after{background:var(--bad)}#grid.real .px.nc::after{background:none;outline-style:dashed}
+#grid.real .px.sel::before{border:2px solid var(--acc)}#grid.real .px.sel{color:var(--ink)!important}
+#grid.real .px b{font-size:14px}#grid.real .px .w,#grid.real .px.nc small+small{display:none}
+#est{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;cursor:pointer}#est[hidden]{display:none}#cv{width:100%;height:100%;display:block}#ov{position:absolute;inset:0;height:100%;background:none;margin:0;border-radius:0}
+.edge{text-align:center;color:var(--mut);font-size:13px;margin:6px 0 14px}
+.bar{height:10px;border:1px solid var(--line);background:linear-gradient(90deg,#000,#fff);border-radius:2px}.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}button.b,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:7px 11px;min-height:38px}
+button.b{cursor:pointer}button.b[aria-pressed=true]{background:var(--acc);color:#10201c;font-weight:600}button.b:hover{border-color:var(--acc)}#cal{color:var(--mut);font-size:14px;margin:8px 0 0}
+.vth{flex-wrap:nowrap;margin-top:18px}.vth label{white-space:nowrap;min-width:110px}#vth{flex:1;min-width:0;height:32px;accent-color:var(--acc)}#vn{color:var(--mut);font-size:14px;margin:6px 0 0;min-height:1.4em}#vn.bad{color:var(--warn)}
+.seg{display:flex;align-items:center;margin-bottom:12px}.seg[hidden]{display:none}.seg span{margin-right:12px}.seg button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:7px 13px;min-height:38px;cursor:pointer}.seg button:first-of-type{border-radius:5px 0 0 5px}.seg button:last-of-type{border-radius:0 5px 5px 0;border-left:0}.seg button[aria-pressed=true]{background:var(--acc);color:#10201c;font-weight:600}.seg button:focus-visible{outline:3px solid var(--warn)}
+table{border-collapse:collapse;width:100%;margin:4px 0 14px}th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mut);font-size:13px}th:first-child{text-align:left}td{font-size:17px}td.bad{color:var(--warn)}tbody th{color:var(--ink);font-size:15px}
+svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:5px;margin-bottom:14px}svg text{fill:var(--mut);font-size:12px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:6px 0 16px}dt{color:var(--mut);font-size:13px}dd{margin:0;font-size:17px}#msg{color:var(--warn);min-height:1.4em;margin:0 0 6px}
+</style></head><body><main>
+<header><h1>NanoEye live</h1><span id="sup"></span><span id="stat" role="status">Connecting…</span></header>
+<div class="cols"><section><div class="seg" role="group" aria-label="Sensors the probes are on"><span>Probes on</span><button data-p="1">Odd sensors</button><button data-p="2">Even sensors</button></div><div id="grid"></div><div id="est" hidden><canvas id="cv" width="64" height="64" role="img" aria-label="Estimated image between the sensors"></canvas><svg id="ov" viewBox="-5.565 -5.565 11.13 11.13" aria-hidden="true"></svg></div><div class="edge">J1 connector edge<span id="em" hidden><br>Estimated between sensors. Squares mark where light is actually measured.</span><span id="mm" hidden><br>To scale: each sensor is 1.23 mm wide, with 2.07 mm gaps. The outline is its package.</span></div>
+<div class="bar"></div><div class="ends"><span id="lo">0 Hz</span><span id="hi"></span></div>
+<div class="ctl"><label>Average <select id="avg"><option value="0.3">0.3 s</option><option value="1" selected>1 s</option><option value="5">5 s</option><option value="15">15 s</option><option value="60">60 s</option></select></label>
+<label>White level <select id="top"><option value="0">Auto</option><option>5</option><option>10</option><option>20</option><option>50</option><option>100</option><option>200</option></select> Hz</label>
+<button class="b" id="pause">Pause</button><button class="b" id="real" aria-pressed="false">Actual sensor size</button><button class="b" id="estb" aria-pressed="false">Estimated image</button></div>
+<div class="ctl"><button class="b" id="dark">Save as dark</button><button class="b" id="flat">Save as bright</button><button class="b" id="clear">Clear calibration</button></div><p id="cal"></p>
+<div class="ctl vth"><label for="vth">VTH <b id="vv"></b></label><input type="range" id="vth" min="0.02" max="0.2" step="0.005" aria-describedby="vn"></div><div class="ends"><span>0.02 V, more pulses</span><span>0.20 V, fewer pulses</span></div><p id="vn" role="status"></p></section>
+<section><h2 id="name"></h2><p id="msg"></p><dl id="facts"></dl><h2>Latest waveform</h2><svg id="wave" viewBox="0 0 600 170" role="img" aria-label="Latest output waveform"></svg>
+<h2>Pulse rate over time</h2><svg id="hist" viewBox="0 0 600 170" role="img" aria-label="Pulse rate history"></svg>
+<h2>Supplies, measured</h2><table><thead><tr><th scope="col">Supply</th><th scope="col">Voltage</th><th scope="col">Current</th><th scope="col">Power</th></tr></thead><tbody id="meas"></tbody></table>
+<h2>VCC current over time</h2><svg id="ihist" viewBox="0 0 600 170" role="img" aria-label="VCC current history"></svg></section></div></main>
+<script>
+const $=i=>document.getElementById(i),F=[];let sel=0,paused=false,last=0,dark=null,flat=null,lastOk=0,wave=null,winS=1,waveOf=-1,waveQ=0,src=null,gi=null;
+let pas=-1,cells=[],stash={};const PD=i=>pas?2*i+pas:i+1; // scope channel 0-7 -> odd (pas 1) or even (pas 2) pixel; pas 0 = GIGA, all 16
+const where=i=>!pas?`Giga ${(k=>k<14?"A"+k:"D"+(k-12))(i%2?(i-1)/2:8+i/2)}, J1 pin ${i+3}`:`Scope ${i<4?"A":"B"} CH${i%4+1}, J1 pin ${PD(i)+2}`;
+function build(p){if(p===pas)return;stash[pas]=[dark,flat];pas=p;sel=Math.min(sel,p?7:15);document.querySelector('.seg').hidden=!p;[dark,flat]=stash[p]||[null,null];
+$("grid").innerHTML=Array.from({length:16},(_,i)=>!pas||i%2==pas-1?`<button class="px"></button>`:`<div class="px nc"><small>PD${i+1}</small><small>not connected</small></div>`).join("");
+cells=[...document.querySelectorAll("button.px")];cells.forEach((c,i)=>c.onclick=()=>{sel=i;draw()});document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===pas))}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=async()=>{try{const r=await fetch("/set",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pas:+b.dataset.p})});if(!r.ok)throw 0;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}catch(e){vui("Could not switch the sensor set.")}});
+const BAD=["stuck_high","mostly_high","invalid_data"];
+// pulse spacing gives a steady rate even from a short average; plain counting when there are few pulses or they stopped
+function rate(i,fs){let e=0,s=0,a=null,b=null;for(const f of fs){const p=f.px[i];if(!p)continue;e+=p.edges;s+=p.seconds;if(p.at&&p.at.length){if(b===null)b=f.t0+p.at[p.at.length-1];a=f.t0+p.at[0]}}
+ if(e>=3&&b>a){const iv=(b-a)/(e-1),f=fs[0];if(f.t0+f.px[i].seconds-b<2.5*iv)return 1/iv}return s?e/s:0}
+const upto=e=>{let a=[],s=0,n=+$("avg").value-1e-6;for(let k=e-1;k>=0&&s<n&&F[k].vth===F[e-1].vth&&F[k].pas===F[e-1].pas;k--){a.push(F[k]);s+=F[k].px[0].seconds}return a},recent=()=>upto(F.length);
+// about 120 points covering the last minute (GIGA) or the last 120 captures (scopes)
+const points=()=>{const n=F.length,st=src=="giga"?10:1,a=[];for(let k=n-1;k>=0&&a.length<121;k-=st)a.push(k);return a.reverse()};let slow=0;
+let want=null,wantT=0,drag=false,lastV=null;
+function vui(err){const f=F[F.length-1];if(!f||f.vth==null)return;const v=f.vth;
+ if(lastV!==null&&v!==lastV){dark=flat=null;stash={}}lastV=v;
+ if(want!==null&&(Math.abs(v-want)<1e-4||Date.now()-wantT>12000)){if(Math.abs(v-want)>1e-4)err=err||"The change did not take effect.";want=null}
+ if(!drag&&want===null){$("vth").value=v;$("vv").textContent=v.toFixed(3)+" V"}
+ const stuck=f.px.map((p,i)=>p.flags.some(x=>BAD.includes(x))?"PD"+PD(i):0).filter(Boolean),m=$("vn");
+ m.className=err||stuck.length?"bad":"";m.textContent=err||(want!==null?`Changing to ${want.toFixed(3)} V…`:stuck.length?`Stuck high: ${stuck.join(", ")}. Raise VTH.`:v<0.03?"Pixels may stick high below 0.03 V.":"")}
+$("vth").oninput=()=>{drag=true;$("vv").textContent=(+$("vth").value).toFixed(3)+" V"};
+$("vth").onchange=async()=>{drag=false;want=+$("vth").value;wantT=Date.now();vui();try{const r=await fetch("/vth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vth:want})});if(!r.ok)throw 0}catch(e){want=null;vui("Could not send the change.")}};
+const eng=(x,u)=>{const a=Math.abs(x);return a>=1e-3?(x*1e3).toFixed(3)+" m"+u:a>=1e-6?(x*1e6).toFixed(2)+" µ"+u:(x*1e9).toFixed(a<1e-8?1:0)+" n"+u};
+function supply(){const f=F[F.length-1];$("meas").innerHTML=["vcc","vth"].map(k=>{const m=(f.meas||{})[k]||{},h=`<tr><th scope="row">${k.toUpperCase()}</th>`;
+  if(m.v==null)return h+`<td colspan="3" class="bad">${m.on===false?"Output is off":"No reading"}</td></tr>`;
+  return h+`<td>${k=="vth"?(m.v*1e3).toFixed(2)+" mV":m.v.toFixed(4)+" V"}</td><td class="${m.trip?"bad":""}">${eng(m.i,"A")}${m.trip?" (at limit)":""}</td><td>${eng(m.v*m.i,"W")}</td></tr>`}).join("");
+ if(!slow)return;const K=points(),H=K.map(k=>F[k]).map(q=>q.meas&&q.meas.vcc&&q.meas.vcc.i!=null?q.meas.vcc.i*1e6:null),ok=H.filter(v=>v!=null);if(!ok.length){$("ihist").innerHTML="";return}
+ const m=Math.max(1,...ok)*1.1,X=i=>40+i*550/Math.max(1,H.length-1),Y=v=>145-130*Math.max(0,v)/m;
+ $("ihist").innerHTML=`<line x1="40" x2="590" y1="145" y2="145" stroke="#38424a"/><path fill="none" stroke="#f2b45a" stroke-width="2" d="${H.map((v,i)=>v==null?"":(i&&H[i-1]!=null?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}"/><text x="4" y="149">0</text><text x="4" y="22">${m.toFixed(1)}</text><text x="4" y="36">µA</text><text x="40" y="164">${Math.round(f.t-F[K[0]].t)} s ago</text><text x="590" y="164" text-anchor="end">now</text>`}
+function draw(){if(!F.length)return;slow=src!="giga"||Date.now()-lastOk>400;if(slow)lastOk=Date.now();build(F[F.length-1].pas);supply();const fs=recent(),f=F[F.length-1],r=cells.map((_,i)=>rate(i,fs)),bad=f.px.map(p=>p.flags.some(x=>BAD.includes(x)));
+ const cal=dark&&flat,good=r.filter((_,i)=>!bad[i]),top=+$("top").value||Math.max(1,...good);
+ const B=[],K0=[];cells.forEach((c,i)=>{let b=r[i]/top,ok=!bad[i];if(cal){const sp=flat[i]-dark[i];if(sp<=0.2)ok=false;b=(r[i]-dark[i])/sp}
+  b=Math.min(1,Math.max(0,b||0));B[i]=b;K0[i]=ok;const g=Math.round(255*Math.pow(b,1/2.2));c.style.setProperty("--b",`rgb(${g},${g},${g})`);c.style.color=g>125?"#000":"#fff";
+  const w=bad[i]?"stuck high":!ok?"no light range":f.px[i].flags.includes("clipped")?"check probe":"";c.className="px"+(i==sel?" sel":"")+(ok?"":" bad");
+  c.innerHTML=`<small>PD${PD(i)}</small><span><b>${cal&&ok?Math.round(b*100)+"%":r[i].toFixed(1)}</b><small>${cal&&ok?"":" Hz"}</small></span><small class="w">${w}</small>`});
+ estimate(B,K0);$("lo").textContent=cal?"dark":"0 Hz";$("hi").textContent=cal?"bright":top.toFixed(1)+" Hz";
+ $("cal").textContent=cal?"Showing brightness between the saved dark and bright levels.":dark?"Dark saved. Now light the array evenly and save it as bright.":flat?"Bright saved. Now cover the array and save it as dark.":"Optional: cover the array and save it as dark, then light it evenly and save it as bright. Wait for the average to settle each time.";
+ const p=f.px[sel],n=v=>v==null?"none":v.toFixed(2);$("name").textContent=`PD${PD(sel)} (${where(sel)})`;
+ $("msg").textContent=p.flags.includes("clipped")?"Reads far above VCC. Set this probe's switch to 10×.":bad[sel]?"Output is not returning low. Raise VTH.":"";
+ $("facts").innerHTML=[["Average rate",r[sel].toFixed(2)+" Hz"],["Pulses in average",fs.reduce((n,q)=>n+(q.px[sel]?q.px[sel].edges:0),0)],["Pulse width",p.width_ms==null?"none":n(p.width_ms)+" ms"],["Peak",n(p.vmax)+" V"]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+ const W=f.px[sel].wave||(src=="giga"&&waveOf===sel?wave:null);if(W){const [lo,hi]=W,m=Math.max(f.vcc*1.15,...hi),X=i=>40+i*(550/lo.length),Y=v=>145-125*Math.max(-.05,v/m);
+  $("wave").innerHTML=`<line x1="40" x2="590" y1="145" y2="145" stroke="#38424a"/><path d="${lo.map((v,i)=>`M${X(i).toFixed(1)} ${Y(v).toFixed(1)}V${(Y(hi[i])-1).toFixed(1)}`).join("")}" stroke="#5fd0b5" stroke-width="1.6"/><text x="4" y="149">0 V</text><text x="4" y="${Y(f.vcc)+4}">${f.vcc} V</text><text x="40" y="164">0 s</text><text x="590" y="164" text-anchor="end">${winS} s</text>`}
+ if(!slow)return;const K=points(),H=K.map(k=>rate(sel,upto(k+1))),m=Math.max(1,...H)*1.1,X=i=>40+i*550/Math.max(1,H.length-1),Y=v=>145-130*v/m;
+ $("hist").innerHTML=`<line x1="40" x2="590" y1="145" y2="145" stroke="#38424a"/><polyline fill="none" stroke="#5fd0b5" stroke-width="2" points="${H.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")}"/><text x="4" y="149">0</text><text x="4" y="22">${m.toFixed(1)}</text><text x="4" y="36">Hz</text>${K.map(k=>F[k]).map((q,i,a)=>i&&q.vth!==a[i-1].vth?`<line x1="${X(i)}" x2="${X(i)}" y1="15" y2="145" stroke="#f2b45a" stroke-dasharray="4 4"/><text x="${X(i)+4}" y="24">${q.vth} V</text>`:"").join("")}<text x="40" y="164">${Math.round(f.t-F[K[0]].t)} s ago</text><text x="590" y="164" text-anchor="end">now</text>`}
+let view="";function show(v){view=v;$("grid").classList.toggle("real",v=="real");$("grid").hidden=v=="est";$("est").hidden=v!="est";$("mm").hidden=v!="real";$("em").hidden=v!="est";
+ $("real").setAttribute("aria-pressed",v=="real");$("estb").setAttribute("aria-pressed",v=="est");try{localStorage.setItem("view",v)}catch(e){}draw()}
+$("real").onclick=()=>show(view=="real"?"":"real");$("estb").onclick=()=>show(view=="est"?"":"est");
+$("est").onclick=e=>{const r=$("est").getBoundingClientRect(),k=z=>Math.max(0,Math.min(3,Math.round((z*11.13-5.565)/3.3+1.5))),n=4*k((e.clientY-r.top)/r.height)+k((e.clientX-r.left)/r.width);
+ const i=cells.findIndex((_,j)=>PD(j)==n+1);if(i>=0){sel=i;draw()}};
+// same as estimate.py upscale(): weights x display brightness, kept within the range of the usable sensors around each point
+let W=null,wMask=0,wAsk=0;function estimate(b,ok){if(view!="est")return;let m=0;const v=new Float64Array(16);b.forEach((x,i)=>{if(ok[i]){m|=1<<(PD(i)-1);v[PD(i)-1]=Math.pow(x,1/2.2)}});
+ $("ov").innerHTML=Array.from({length:16},(_,n)=>{const on=m>>n&1,s=PD(sel)==n+1;return `<rect x="${(n%4-1.5)*3.3-.615}" y="${((n>>2)-1.5)*3.3-.615}" width="1.23" height="1.23" fill="none" stroke="${s?"#5fd0b5":on?"#8899a0":"#ef8177"}" stroke-width="${s?.09:.03}" ${on?"":'stroke-dasharray=".15 .1"'}/>`}).join("");
+ const g=$("cv").getContext("2d");if(!m){g.clearRect(0,0,64,64);return}
+ if(m!==wMask){if(wAsk!==m){wAsk=m;fetch("/weights?mask="+m).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>{if(wAsk===m){W=new Float32Array(a);wMask=m}}).catch(()=>{wAsk=0})}return}
+ const im=g.createImageData(64,64);const all=[...Array(16).keys()].filter(j=>m>>j&1),lim=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const q=[0,1,4,5].map(d=>4*r+c+d).filter(j=>m>>j&1),z=(q.length?q:all).map(j=>v[j]);lim.push([Math.min(...z),Math.max(...z)])}
+ const cell=p=>Math.max(0,Math.min(2,Math.floor(((p+.5)/64*11.13-.615)/3.3)));
+ for(let k=0;k<4096;k++){let x=0;for(let j=0;j<16;j++)x+=W[k*16+j]*v[j];const [lo,hi]=lim[3*cell(k>>6)+cell(k&63)],c=Math.round(255*Math.min(hi,Math.max(lo,x)));im.data[4*k]=im.data[4*k+1]=im.data[4*k+2]=c;im.data[4*k+3]=255}g.putImageData(im,0,0)}
+try{const v=localStorage.getItem("view");if(v=="real"||v=="est")show(v)}catch(e){}
+$("avg").onchange=$("top").onchange=draw;$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"Resume":"Pause"};
+const grab=()=>F.length?cells.map((_,i)=>rate(i,recent())):null;$("dark").onclick=()=>{dark=grab();draw()};$("flat").onclick=()=>{flat=grab();draw()};$("clear").onclick=()=>{dark=flat=null;draw()};
+async function poll(){if(!paused)try{const d=await(await fetch("/data?since="+last+"&px="+(waveQ=sel))).json();if(paused)throw 0;winS=d.window;wave=d.wave;waveOf=waveQ;src=d.source;gi=d.giga;
+ for(const f of d.frames){F.push(f);last=f.seq}while(F.length>1400)F.shift();
+ const s=d.supplies;if(s){const v=k=>s[k]&&s[k].v_set?(+s[k].v_set)+" V"+(s[k].output=="1"?"":" (off)"):"unknown";$("sup").textContent=`VCC ${v("04685008 (.11)")}, VTH ${v("04685004 (.10)")}`}
+ const age=F.length?d.now-F[F.length-1].t:1e9,b=d.error||age>10+3*winS;$("stat").className=b?"bad":"";$("stat").textContent=d.error?"Capture error: "+d.error:!F.length?"Waiting for first capture…":b?`No new data for ${Math.round(age)} s`:src=="giga"?`Live, ${Math.round(Math.min(40,F.length-1)/Math.max(.05,F[F.length-1].t-F[Math.max(0,F.length-41)].t))} updates per second, Giga, ${gi&&gi.lost?gi.lost+" gaps in data":"no gaps"}`:F.length>1?`Live, new capture every ${((F[F.length-1].t-F[Math.max(0,F.length-6)].t)/Math.min(5,F.length-1)).toFixed(1)} s`:"Live";
+ if(!paused){vui(d.vth_error);if(d.frames.length)draw()}}catch(e){if(!paused){$("stat").className="bad";$("stat").textContent="Viewer program is not running"}}
+ else{$("stat").className="";$("stat").textContent="Paused"}setTimeout(poll,src=="giga"&&!paused?30:500)}
+poll();
+</script></body></html>

@@ -1,0 +1,4 @@
+2026-12-28: the probes were actually on ODD pixels: scope A CH1-4 = PD1,3,5,7 and scope B CH1-4 = PD9,11,13,15.
+Anything saved before this note labels those same channels PD1..PD8 (pixel label n -> real pixel 2n-1):
+live_*.csv headers, first_light/pass1_scene.json probe_map and first_light/result_*158*. Rates themselves are correct.
+vth_sweep_*.json stores the pixels in channel order. nanoeye.py now uses the real wiring, so re-running reconstruct is right.

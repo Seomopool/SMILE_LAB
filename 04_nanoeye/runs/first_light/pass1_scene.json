@@ -1,0 +1,167 @@
+{
+ "simulated": false,
+ "pass_": 1,
+ "cond": "scene",
+ "vcc_V": 1.2,
+ "window_s": 10.0,
+ "supplies_before": {
+  "04685004 (.10)": {
+   "idn": "KEITHLEY INSTRUMENTS,MODEL 2450,04685004,1.7.16a",
+   "output": "1",
+   "func": "VOLT",
+   "v_set": "0.1",
+   "i_limit": "0.000105",
+   "tripped": "0",
+   "measuring": "\"VOLT:DC\""
+  },
+  "04685008 (.11)": {
+   "idn": "KEITHLEY INSTRUMENTS,MODEL 2450,04685008,1.7.16a",
+   "output": "1",
+   "func": "VOLT",
+   "v_set": "1.2",
+   "i_limit": "0.000105",
+   "tripped": "0",
+   "measuring": "\"CURR:DC\""
+  }
+ },
+ "supplies_after": {
+  "04685004 (.10)": {
+   "idn": "KEITHLEY INSTRUMENTS,MODEL 2450,04685004,1.7.16a",
+   "output": "1",
+   "func": "VOLT",
+   "v_set": "0.1",
+   "i_limit": "0.000105",
+   "tripped": "0",
+   "measuring": "\"VOLT:DC\""
+  },
+  "04685008 (.11)": {
+   "idn": "KEITHLEY INSTRUMENTS,MODEL 2450,04685008,1.7.16a",
+   "output": "1",
+   "func": "VOLT",
+   "v_set": "1.2",
+   "i_limit": "0.000105",
+   "tripped": "0",
+   "measuring": "\"CURR:DC\""
+  }
+ },
+ "scopes": {
+  "A": {
+   "t0": "2026-12-28T15:58:19.332",
+   "idn": "KEYSIGHT TECHNOLOGIES,DSOX1204G,CN62057167,02.12.2021071625",
+   "previous_settings": {
+    ":TIM:MODE": "MAIN",
+    ":TIM:REF": "CENT",
+    ":TIM:SCAL": "+10.00E-03",
+    ":TIM:POS": "+0.0E+00",
+    ":ACQ:TYPE": "NORM",
+    ":TRIG:MODE": "EDGE",
+    ":TRIG:EDGE:SOUR": "CHAN1",
+    ":TRIG:EDGE:SLOP": "POS",
+    ":TRIG:EDGE:LEV": "+570.00E-03",
+    ":TRIG:SWE": "AUTO",
+    ":CHAN1:DISP": "1",
+    ":CHAN1:COUP": "DC",
+    ":CHAN1:BWL": "0",
+    ":CHAN1:SCAL": "+1.00E+00",
+    ":CHAN1:OFFS": "-2.39000E+00",
+    ":CHAN2:DISP": "1",
+    ":CHAN2:COUP": "DC",
+    ":CHAN2:BWL": "0",
+    ":CHAN2:SCAL": "+1.00E+00",
+    ":CHAN2:OFFS": "-440.00E-03",
+    ":CHAN3:DISP": "1",
+    ":CHAN3:COUP": "DC",
+    ":CHAN3:BWL": "0",
+    ":CHAN3:SCAL": "+1.00E+00",
+    ":CHAN3:OFFS": "+1.52000E+00",
+    ":CHAN4:DISP": "1",
+    ":CHAN4:COUP": "DC",
+    ":CHAN4:BWL": "0",
+    ":CHAN4:SCAL": "+1.00E+00",
+    ":CHAN4:OFFS": "+3.48000E+00",
+    "probe": [
+     "+10.000000E+00",
+     "+10.000000E+00",
+     "+10.000000E+00",
+     "+10.000000E+00"
+    ]
+   }
+  },
+  "B": {
+   "t0": "2026-12-28T15:58:19.332",
+   "idn": "KEYSIGHT TECHNOLOGIES,DSOX1204G,CN59217257,02.11.2020062221",
+   "previous_settings": {
+    ":TIM:MODE": "MAIN",
+    ":TIM:REF": "CENT",
+    ":TIM:SCAL": "+10.00E-03",
+    ":TIM:POS": "+0.0E+00",
+    ":ACQ:TYPE": "NORM",
+    ":TRIG:MODE": "EDGE",
+    ":TRIG:EDGE:SOUR": "CHAN1",
+    ":TRIG:EDGE:SLOP": "POS",
+    ":TRIG:EDGE:LEV": "+597.50E-03",
+    ":TRIG:SWE": "AUTO",
+    ":CHAN1:DISP": "1",
+    ":CHAN1:COUP": "DC",
+    ":CHAN1:BWL": "0",
+    ":CHAN1:SCAL": "+1.00E+00",
+    ":CHAN1:OFFS": "-2.36250E+00",
+    ":CHAN2:DISP": "1",
+    ":CHAN2:COUP": "DC",
+    ":CHAN2:BWL": "0",
+    ":CHAN2:SCAL": "+10.0E+00",
+    ":CHAN2:OFFS": "-4.1200E+00",
+    ":CHAN3:DISP": "1",
+    ":CHAN3:COUP": "DC",
+    ":CHAN3:BWL": "0",
+    ":CHAN3:SCAL": "+10.0E+00",
+    ":CHAN3:OFFS": "+15.4800E+00",
+    ":CHAN4:DISP": "1",
+    ":CHAN4:COUP": "DC",
+    ":CHAN4:BWL": "0",
+    ":CHAN4:SCAL": "+1.00E+00",
+    ":CHAN4:OFFS": "+3.53000E+00",
+    "probe": [
+     "+10.000000E+00",
+     "+10.000000E+00",
+     "+10.000000E+00",
+     "+10.000000E+00"
+    ]
+   }
+  }
+ },
+ "probe_map": {
+  "A1": {
+   "pixel": 1,
+   "j1_pin": 3
+  },
+  "A2": {
+   "pixel": 2,
+   "j1_pin": 4
+  },
+  "A3": {
+   "pixel": 3,
+   "j1_pin": 5
+  },
+  "A4": {
+   "pixel": 4,
+   "j1_pin": 6
+  },
+  "B1": {
+   "pixel": 5,
+   "j1_pin": 7
+  },
+  "B2": {
+   "pixel": 6,
+   "j1_pin": 8
+  },
+  "B3": {
+   "pixel": 7,
+   "j1_pin": 9
+  },
+  "B4": {
+   "pixel": 8,
+   "j1_pin": 10
+  }
+ }
+}

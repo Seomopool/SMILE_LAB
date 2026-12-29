@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NanoEye4x4_VthDiv · Pixel test</title>
+<style>
+:root{--ink:#142d40;--teal:#007966;--amber:#ac4e14;--rule:#d9e3e5;--muted:#516777;--mint:#e6f5f1;--pale:#f4f8f9;--gold:#ffe5af}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;padding:22px 30px 20px;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(22px,3vw,29px);line-height:1.2;letter-spacing:-.035em}
+h2{font-size:18px;line-height:1.25;letter-spacing:-.02em}h3{font-size:14px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #bdcfd4;background:white;padding:8px 12px;min-height:39px;cursor:pointer;font-weight:600;font-size:14px;border-radius:6px;touch-action:manipulation}
+button:hover{background:var(--pale);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #e1944e;outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#005e50}
+.how{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:22px;border-bottom:1px solid var(--rule);padding:15px 0 16px}
+.how section{font-size:14px}.how section+section{padding-left:22px;border-left:1px solid var(--rule)}
+.how h3{margin-bottom:4px;color:var(--teal)}strong{font-weight:690}.warn{color:var(--amber)}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(285px,.91fr);gap:22px;margin-top:18px}
+figure{min-width:0}
+figcaption{font-weight:700;font-size:16px}figcaption small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin:2px 0 8px}
+svg{display:block;width:100%;margin:auto;overflow:visible;user-select:none}
+svg text{font-family:inherit;fill:var(--ink);font-weight:650;pointer-events:none}
+svg [data-channel]{cursor:pointer;touch-action:manipulation;outline:none}
+svg .pick{fill:#fff;stroke:#8fa6af;stroke-width:5}
+svg .pass .pick,.pass .dot{fill:var(--teal);background:var(--teal);stroke:var(--teal)}
+svg .high .pick,.high .dot{fill:var(--amber);background:var(--amber);stroke:var(--amber)}
+svg .quiet .pick,.quiet .dot{fill:var(--gold);background:var(--gold);stroke:#c48337}
+svg .high text,svg .pass text,svg .gnd text,svg .signal.active text{fill:#fff}
+svg .signal.active .pick{fill:var(--ink);stroke:var(--ink)}
+svg .ring{fill:none;stroke:transparent;stroke-width:10}
+svg [data-channel].active .ring{stroke:var(--ink)}
+svg [data-channel]:hover .ring,svg [data-channel]:focus-visible .ring{stroke:#e1944e}
+svg .vcc .pick{fill:#fff1e6;stroke:var(--amber)}svg .vcc text{fill:var(--amber)}
+svg .gnd .pick{fill:#516777;stroke:#516777}
+svg .vth .pick{fill:var(--mint);stroke:var(--teal)}svg .vth text{fill:var(--teal)}
+#swap{display:none}
+aside{border-left:1px solid var(--rule);padding-left:22px;min-width:0}
+#selected{font-size:23px;letter-spacing:-.04em}
+#location{font-size:14px;color:var(--muted);margin-top:4px}
+#probe{background:var(--mint);color:#005d51;font-weight:680;padding:10px 12px;margin:12px 0 8px;font-size:16px;border-radius:5px}
+#choose button{padding:3px 10px;font-size:18px;min-height:35px}
+#marks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+#marks button{display:flex;align-items:center;gap:7px;padding:7px 9px;font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.untested .dot{background:white;border:1px solid #8199a5}
+#marks button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--pale)}
+kbd{color:var(--muted);font-size:12px;font-weight:400;margin-left:auto}
+label,.small{font-size:13px;color:var(--muted)}
+label.line{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:15px;height:15px;margin:0}
+#note{border:1px solid #bdcfd4;border-radius:5px;display:block;width:100%;padding:8px 10px;margin:4px 0 11px;font-size:15px}
+.rule{border-top:1px solid var(--rule);margin:15px 0 11px}
+#strip{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:8px 0}
+#strip button{padding:0;min-height:28px;border:none;font-size:11px;border-radius:3px;color:var(--ink);background:#edf2f4}
+#strip button.active{outline:2px solid var(--ink);outline-offset:0}
+#strip button.pass{background:var(--teal);color:white}
+#strip button.quiet{background:var(--gold)}
+#strip button.high{background:var(--amber);color:white}
+#reset{color:var(--muted);padding:2px 0;min-height:22px;border:0;font-size:13px;text-decoration:underline}
+footer{border-top:1px solid var(--rule);margin-top:15px;padding-top:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:1080px){main{padding:18px}.workbench{gap:15px}aside{padding-left:15px}.how{gap:15px}.how section+section{padding-left:15px}}
+@media(max-width:950px){.workbench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}aside{grid-column:1/-1;grid-row:1;border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}aside .rule{display:none}#marks{margin:0 0 8px}.how section{font-size:13px}#strip{margin:5px 0}figure{max-width:380px;width:100%;margin:auto}}
+@media(max-width:710px){main{padding:14px}header{gap:6px}h1{font-size:20px}header button{font-size:13px;padding:6px 9px}.how{grid-template-columns:1fr;gap:6px;padding:10px 0}.how section+section{border:0;padding:0}.how h3{display:inline;margin-right:4px;font-size:13px}.how p{display:inline}.workbench{grid-template-columns:1fr;gap:12px;margin-top:12px}aside{grid-template-columns:1fr;gap:4px;grid-row:1;grid-column:1}#probe{margin:8px 0 6px;padding:8px 10px}#note{margin:3px 0 6px;font-size:16px}#swap{display:block;justify-self:center;grid-row:2;grid-column:1;width:100%;max-width:380px;background:var(--pale)}figure.hidden-mobile{display:none}footer{gap:6px}.desktop{display:none}#marks button{min-height:40px}#strip button{min-height:31px}}
+@media(max-width:370px){h1{font-size:17px}.eyebrow{font-size:10px}#selected{font-size:21px}#marks button{padding:6px;font-size:13px}#strip{gap:2px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="eyebrow">16-channel optical test</p><h1>NanoEye4x4_VthDiv</h1></div>
+<button type="button" id="export" class="primary">Export CSV</button>
+</header>
+<div class="how">
+<section><h3>1 &nbsp; Connect with power off</h3><p>Check for a VCC–GND short. Fit <strong>1 MΩ</strong> across J1 pins 19 and 20. Set <strong>3.00 V</strong> on pin 1, GND on pin 2, with a <strong>5 mA</strong> initial limit. <strong class="warn">Never use 5 V.</strong></p></section>
+<section><h3>2 &nbsp; Check VTH</h3><p>Power on and wait 1 s. Stop if current limiting persists. Expect <strong>0.237 V</strong> across pins 19–20 with a 10 MΩ meter. Remove the meter and leave the shunt for <strong>0.252 V</strong> nominal.</p></section>
+<section><h3>3 &nbsp; Cover, then illuminate</h3><p>Scope the selected OUT against pin 2. Use <strong>10×, high-Z, DC</strong> with a rising trigger at <strong>1.5 V</strong>. Try 20 ms/div, then zoom in. <strong class="warn">Avoid 50 Ω and do not probe DLY.</strong></p></section>
+</div>
+<div class="workbench">
+<figure id="front"><figcaption>Sensor side<small>Select a PD number or a J1 output pin.</small></figcaption><svg id="sensors" viewBox="0 0 1660 1970" role="group" aria-label="Sensor side with J1 at bottom"></svg></figure>
+<figure id="back" class="hidden-mobile"><figcaption>Underside<small>Mirrored left to right. Numbers identify Ucmp.</small></figcaption><svg id="comparators" viewBox="0 0 1660 1970" role="group" aria-label="Underside with J1 at bottom"></svg></figure>
+<button id="swap">Show underside</button>
+<aside>
+<div>
+<div class="row" id="choose">
+<h2 id="selected" aria-live="polite"></h2>
+<div><button id="previous" aria-label="Previous pixel" title="Previous pixel (left arrow)">←</button> <button id="next" aria-label="Next pixel" title="Next pixel (right arrow)">→</button></div>
+</div>
+<p id="location"></p>
+<p id="probe"></p>
+<p class="small">Look for low or sparse activity under cover and repeating positive pulses under light. Brighter light should usually increase the pulse rate.</p>
+<div class="rule"></div>
+<label for="note" id="noteLabel"></label>
+<input type="text" id="note" autocomplete="off" maxlength="140" placeholder="Optional observation">
+</div>
+<div>
+<div id="marks" role="group" aria-label="Test result">
+<button data-mark="pass" class="pass"><span class="dot"></span>Pass <kbd>P</kbd></button>
+<button data-mark="quiet" class="quiet"><span class="dot"></span>Quiet <kbd>Q</kbd></button>
+<button data-mark="high" class="high"><span class="dot"></span>Stuck high <kbd>H</kbd></button>
+<button data-mark="untested" class="untested"><span class="dot"></span>Untested <kbd>U</kbd></button>
+</div>
+<label class="line"><input type="checkbox" id="auto" checked>Advance to next untested pixel</label>
+<div class="rule"></div>
+<div class="row"><h3 id="count"></h3><button id="reset">Clear log</button></div>
+<div id="strip" role="group" aria-label="Pixel results"></div>
+<p id="counts" class="small" aria-live="polite"></p>
+</div>
+</aside>
+</div>
+<footer><span>Keep the J1 edge down when flipping the board. <span class="desktop">Use ← → to change pixels.</span> Power off before removing the shunt.</span><span id="save"></span></footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const labels = {untested:"Untested",pass:"Pass",quiet:"Quiet",high:"Stuck high"};
+const key = "NanoEye4x4_VthDiv.bench.v1";
+const channels = Array.from({length:16},(_,i)=>i+1);
+const fresh = () => channels.map(()=>({status:"untested",note:""}));
+let log = fresh(), selected=1, underside=false;
+function persist() {
+  try {
+    localStorage.setItem(key,JSON.stringify(log));
+    byId("save").textContent="Saved in this browser. Export CSV to keep a copy.";
+  } catch {
+    byId("save").textContent="This tab only. Export CSV before closing.";
+  }
+}
+try {
+  const data=JSON.parse(localStorage.getItem(key));
+  if(Array.isArray(data) && data.length===16 && data.every(d=>d && Object.hasOwn(labels,d.status) && typeof d.note==="string")) log=data;
+} catch {}
+const text=(x,y,t,s=60)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" dominant-baseline="central">'+t+'</text>';
+const rect=(x,y,w,h,r,cls)=>'<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+r+'" class="'+cls+'"/>';
+function target(n,kind,x,y,body,detail){
+  return '<g transform="translate('+x+' '+y+')" role="button" tabindex="0" data-channel="'+n+'" data-kind="'+kind+'" data-detail="'+detail+'"><title>'+detail+'</title>'+body+'</g>';
+}
+function board(reverse){
+  // Board units are mils. The sensor side spans x = -830…830, y = +200…-1770.
+  const X=x=>830+(reverse?-x:x),Y=y=>200-y;
+  let svg='<rect x="4" y="4" width="1652" height="1962" rx="20" fill="#f4f8f9" stroke="#97acb4" stroke-width="7"/>';
+  for(const [x,y] of [[-708.66,78.66],[708.66,78.66],[-708.7,-1338.7],[708.7,-1338.7]]) {
+    svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="43.3" fill="white" stroke="#a8bbc2" stroke-width="5"/>';
+  }
+  if(!reverse) svg+=text(830,312,"PHOTODIODES",59);
+  for(const n of channels){
+    const c=(n-1)%4,r=Math.floor((n-1)/4);
+    const x=X(reverse?-538+300*c:-195+130*c);
+    const y=Y(reverse?60-390*r:-435-130*r);
+    if(reverse){
+      // The other components are position cues. Only the comparator is numbered.
+      svg+='<g transform="translate('+x+' '+y+')" fill="#d7e3e6">';
+      for(const [dx,dy,w,h] of [[-98,0,29,50],[-153,0,28,38],[-208,0,29,50],[12,105,29,50],[-88,105,83,83],[-190,105,63,55],[-3,210,50,29],[-88,210,28,38]]){
+        svg+=rect(dx,dy,w,h,6,"body");
+      }
+      svg+='</g>';
+    }
+    const label=(reverse?"Ucmp":"PD")+n+" · OUT"+n+" · J1 pin "+(n+2);
+    svg+=target(n,reverse?"cmp":"pd",x,y,rect(0,0,128,128,14,"hit").replace('class="hit"','fill="transparent"')+rect(0,0,117,117,16,"ring")+rect(0,0,93,93,10,"pick")+text(0,0,n,61),label);
+  }
+  svg+=text(830,1635,reverse?"VTH    ←     J1     →    VCC":"VCC    ←     J1     →    VTH",59);
+  svg+='<rect x="319" y="1709" width="1022" height="222" rx="15" fill="#e2ebee"/>';
+  for(let pin=1;pin<=20;pin++){
+    const x=X(-450+100*Math.floor((pin-1)/2)), y=Y(pin%2?-1570:-1670);
+    const fixed={1:["vcc","VCC"],2:["gnd","GND"],19:["vth","VTH"],20:["gnd","GND"]}[pin];
+    const shape=rect(0,0,98,98,4,"hit").replace('class="hit"','fill="transparent"')+rect(0,0,90,90,12,"ring")+rect(0,0,75,75,pin===1?2:17,"pick")+text(0,0,pin,53);
+    if(fixed){
+      svg+='<g transform="translate('+x+' '+y+')" class="'+fixed[0]+'"><title>Pin '+pin+' · '+fixed[1]+'</title>'+shape+'</g>';
+    }else svg+=target(pin-2,"signal",x,y,shape,"J1 pin "+pin+" · OUT"+(pin-2));
+  }
+  for(const side of [-1,1]){
+    svg+=text(X(side*636),1770,side===-1?"VCC":"VTH",58)+text(X(side*636),1870,"GND",58);
+  }
+  return svg;
+}
+byId("sensors").innerHTML=board(false);
+byId("comparators").innerHTML=board(true);
+byId("strip").innerHTML=channels.map(n=>'<button data-channel="'+n+'" data-kind="result" data-detail="PD'+n+'">'+n+'</button>').join("");
+const points=[...document.querySelectorAll("[data-channel]")];
+const marks=[...document.querySelectorAll("[data-mark]")];
+function render(){
+  const d=log[selected-1], row=Math.ceil(selected/4),col=1+(selected-1)%4;
+  byId("selected").textContent="PD"+selected+" · OUT"+selected;
+  byId("location").textContent="Sensor row "+row+", column "+col+"  /  Ucmp"+selected+" pin 4";
+  byId("probe").textContent="Probe J1 pin "+(selected+2)+"  ·  GND pin 2";
+  byId("noteLabel").textContent="PD"+selected+" notes";
+  byId("note").value=d.note;
+  for(const p of points){
+    const n=Number(p.dataset.channel),status=log[n-1].status;
+    p.setAttribute("class",p.dataset.kind+" "+(p.dataset.kind==="signal"?"":status)+(selected===n?" active":""));
+    p.setAttribute("aria-pressed",String(selected===n));
+    p.setAttribute("aria-label",p.dataset.detail+" · "+labels[status]);
+  }
+  for(const b of marks)b.setAttribute("aria-pressed",String(d.status===b.dataset.mark));
+  const count=status=>log.filter(d=>d.status===status).length;
+  byId("count").textContent=(16-count("untested"))+" of 16 tested";
+  byId("counts").textContent=count("pass")+" pass  ·  "+count("quiet")+" quiet  ·  "+count("high")+" stuck high";
+}
+function choose(n){selected=(n+15)%16+1;render()}
+function mark(status){
+  log[selected-1].status=status;
+  if(byId("auto").checked && status!=="untested"){
+    for(let delta=1;delta<16;delta++){
+      const next=(selected-1+delta)%16;
+      if(log[next].status==="untested"){selected=next+1;break}
+    }
+  }
+  persist();render();
+}
+for(const point of points){
+  point.addEventListener("click",()=>choose(Number(point.dataset.channel)));
+  if(point.dataset.kind!=="result") point.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(Number(point.dataset.channel))}
+  });
+}
+for(const b of marks)b.addEventListener("click",()=>mark(b.dataset.mark));
+byId("note").addEventListener("input",e=>{log[selected-1].note=e.target.value;persist()});
+byId("note").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape")e.target.blur()});
+byId("previous").onclick=()=>choose(selected-1);
+byId("next").onclick=()=>choose(selected+1);
+byId("swap").onclick=()=>{
+  underside=!underside;
+  byId("front").classList.toggle("hidden-mobile",underside);
+  byId("back").classList.toggle("hidden-mobile",!underside);
+  byId("swap").textContent=underside?"Show sensor side":"Show underside";
+};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target===byId("note")||e.isComposing)return;
+  const action={p:"pass",q:"quiet",h:"high",u:"untested"}[e.key.toLowerCase()];
+  if(action){e.preventDefault();mark(action)}
+  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key];
+  if(delta){e.preventDefault();choose(selected+delta)}
+});
+byId("reset").onclick=()=>{
+  if(confirm("Clear all 16 results and notes? Export CSV first to keep a copy.")){
+    log=fresh();selected=1;persist();render();
+  }
+};
+function csv(){
+  const quote=value=>{
+    let s=String(value);
+    if(/^\s*[=+@-]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  const rows=[["Sensor","Sensor row","Sensor column","Comparator","Output","J1 pin","Result","Notes"]];
+  for(const n of channels){
+    const d=log[n-1];
+    rows.push(["PD"+n,Math.ceil(n/4),1+(n-1)%4,"Ucmp"+n,"OUT"+n,n+2,labels[d.status],d.note]);
+  }
+  return "\ufeff"+rows.map(row=>row.map(quote).join(",")).join("\r\n")+"\r\n";
+}
+byId("export").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.href=url;a.download="NanoEye4x4_VthDiv_"+new Date().toISOString().slice(0,19).replace(/:/g,"-")+".csv";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+persist();render();
+</script>
+</body>
+</html>

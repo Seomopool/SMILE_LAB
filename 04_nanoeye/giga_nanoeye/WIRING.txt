@@ -1,0 +1,14 @@
+NanoEye J1 -> Arduino GIGA R1 WiFi   (Keithley outputs off while wiring)
+Even sensors, J1 board-edge row:            Odd sensors, J1 inner row:
+  J1  2 GND       -> GND                      J1  1 VCC       -> Keithley only
+  J1  4 sensor 2  -> A0                       J1  3 sensor 1  -> A8
+  J1  6 sensor 4  -> A1                       J1  5 sensor 3  -> A9
+  J1  8 sensor 6  -> A2                       J1  7 sensor 5  -> A10
+  J1 10 sensor 8  -> A3                       J1  9 sensor 7  -> A11
+  J1 12 sensor 10 -> A4                       J1 11 sensor 9  -> A12
+  J1 14 sensor 12 -> A5                       J1 13 sensor 11 -> A13
+  J1 16 sensor 14 -> A6                       J1 15 sensor 13 -> D2
+  J1 18 sensor 16 -> A7                       J1 17 sensor 15 -> D3
+  J1 20 GND       -> GND                      J1 19 VTH       -> Keithley only
+Never connect GIGA 3.3 V or 5 V to the board.
+Upload: arduino-cli compile -u -b arduino:mbed_giga:giga -p /dev/ttyACM0 giga_nanoeye   (stop live.py first)
