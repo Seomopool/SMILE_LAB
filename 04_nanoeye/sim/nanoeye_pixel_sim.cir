@@ -1,0 +1,109 @@
+* NanoEye single pixel: A = ORIGINAL, B = NO DELAY, C = SMALLER Rd1
+* Tested in ngspice, written to also open in LTspice. Simplified behavioral models, NOT vendor models.
+* A = Rd1/Cd1 delay + Uinv + Qd + Ubuf   B = OUT -> Ubuf -> Qr (Rd=wire, no Cd, no Qd)
+* C = same as A, only Rd1 changed to RDC
+
+* ---------- KNOBS: change these ----------
+.param VCCV=1.2
+.param VTHV=30m
+.param IPH=100n
+.param VOS=0
+.param IRAMP=5u
+.param RDC=82k
+* IPH   = photocurrent (light level)
+* VOS   = comparator offset (datasheet worst case +-15m)
+* IRAMP = peak buffer current while its input is mid-voltage. A GUESS, not datasheet
+* RDC   = Rd1 value used in pixel C
+* Supply current here = comparator idle + ramp loss only. It leaves out logic
+* standby and capacitor charging (about 0.2 nC per spike).
+
+VCCA vcca 0 {VCCV}
+VCCB vccb 0 {VCCV}
+VCCC vccc 0 {VCCV}
+VTHS vth 0 {VTHV}
+
+* ---------- PIXEL A: original ----------
+IPDA 0 vmema {IPH}
+DPDA vmema 0 DPD
+CMA vmema 0 100n IC=0
+XCMPA vmema vth outa vcca CMP
+RD1 outa dlya 8.2Meg
+CD1 dlya 0 120p IC=0
+XINVA outa gqda vcca SINV
+MQDA dlya gqda 0 0 NM W=100u L=100u
+XBUFA dlya gqra vcca SBUF
+MQRA vmema gqra 0 0 NM W=100u L=100u
+
+* ---------- PIXEL B: simplified ----------
+IPDB 0 vmemb {IPH}
+DPDB vmemb 0 DPD
+CMB vmemb 0 100n IC=0
+XCMPB vmemb vth outb vccb CMP
+XINVB outb gqdb vccb SINV
+XBUFB outb gqrb vccb SBUF
+MQRB vmemb gqrb 0 0 NM W=100u L=100u
+
+* ---------- PIXEL C: original with smaller Rd1 ----------
+IPDC 0 vmemc {IPH}
+DPDC vmemc 0 DPD
+CMC vmemc 0 100n IC=0
+XCMPC vmemc vth outc vccc CMP
+RD1C outc dlyc {RDC}
+CD1C dlyc 0 120p IC=0
+XINVC outc gqdc vccc SINV
+MQDC dlyc gqdc 0 0 NM W=100u L=100u
+XBUFC dlyc gqrc vccc SBUF
+MQRC vmemc gqrc 0 0 NM W=100u L=100u
+
+* ---------- PARTS ----------
+* TLV3691: 75 nA supply, 17 mV hysteresis, about 40 us delay
+.subckt CMP inp inn out vcc
+IQ vcc 0 75n
+S1 one c1 inp inn SCMP
+V1 one 0 1
+R1 c1 0 1k
+R2 c1 c2 1Meg
+C2 c2 0 58p
+B1 o1 0 V=V(vcc)*(0.5+0.5*tanh(20*(V(c2)-0.5)))
+RO o1 out 1k
+.ends
+* Schmitt inputs at 1.2 V: about 0.78 V rising, 0.49 V falling
+.subckt SBUF in out vcc
+S1 one c1 in 0 SLOG
+V1 one 0 1
+R1 c1 0 10k
+C1 c1 0 1p
+B1 o1 0 V=V(vcc)*V(c1)
+RO o1 out 100
+CIN in 0 2p
+B2 vcc 0 I={IRAMP}*exp(-((V(in)-0.6)/0.15)*((V(in)-0.6)/0.15))
+.ends
+.subckt SINV in out vcc
+S1 one c1 in 0 SLOG
+V1 one 0 1
+R1 c1 0 10k
+C1 c1 0 1p
+B1 o1 0 V=V(vcc)*(1-V(c1))
+RO o1 out 100
+CIN in 0 2p
+B2 vcc 0 I={IRAMP}*exp(-((V(in)-0.6)/0.15)*((V(in)-0.6)/0.15))
+.ends
+.model SCMP SW(Ron=1 Roff=1G Vt={VOS} Vh=8.5m)
+.model SLOG SW(Ron=1 Roff=1G Vt=0.635 Vh=0.145)
+.model NM NMOS(Level=1 VTO=0.7 KP=88m CGSO=0.3u)
+.model DPD D(IS=3.6e-14 N=1.2)
+
+.tran 2u 0.2 0 2u UIC
+.meas tran periodA TRIG V(outa) VAL=0.6 RISE=2 TARG V(outa) VAL=0.6 RISE=3
+.meas tran periodB TRIG V(outb) VAL=0.6 RISE=2 TARG V(outb) VAL=0.6 RISE=3
+.meas tran periodC TRIG V(outc) VAL=0.6 RISE=2 TARG V(outc) VAL=0.6 RISE=3
+.meas tran widthA TRIG V(outa) VAL=0.6 RISE=2 TARG V(outa) VAL=0.6 FALL=2
+.meas tran widthB TRIG V(outb) VAL=0.6 RISE=2 TARG V(outb) VAL=0.6 FALL=2
+.meas tran widthC TRIG V(outc) VAL=0.6 RISE=2 TARG V(outc) VAL=0.6 FALL=2
+.meas tran IavgA AVG I(VCCA) FROM=0.05 TO=0.2
+.meas tran IavgB AVG I(VCCB) FROM=0.05 TO=0.2
+.meas tran IavgC AVG I(VCCC) FROM=0.05 TO=0.2
+.meas tran leftA MIN V(vmema) FROM=0.05 TO=0.2
+.meas tran leftB MIN V(vmemb) FROM=0.05 TO=0.2
+.meas tran leftC MIN V(vmemc) FROM=0.05 TO=0.2
+.end

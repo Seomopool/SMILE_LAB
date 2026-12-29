@@ -1,0 +1,95 @@
+* NanoEye4x4_VthDiv: pixel 1 + shared supply, same part names as the PDF
+* Tested in ngspice, written to also open in LTspice
+* ICs, MOSFETs and photodiode are simplified models, not vendor models
+
+* ===== CHANGE THESE: resistors and capacitors (PDF values) =====
+.param RD1=1.2Meg
+.param CD1=120p
+.param CM1=100n
+.param RTH1=7.5Meg
+.param RTH2=2.2Meg
+.param CTH=100n
+.param CDEC1=100n
+.param CBULK=10u
+
+* ===== CHANGE THESE: test conditions =====
+.param VCC=0.8
+* IPH = photocurrent (light level). IPH2 = second light level, used from 0.2 s to 0.4 s
+* Keep IPH2 equal to IPH for constant light. Example of changing light: IPH=20n, IPH2=300n
+.param IPH=20n
+.param IPH2=300n
+* EXT=1: VTH comes from your external source (VTHEXT)
+* EXT=0: VTH comes from the Rth1/Rth2 divider, exactly as in the PDF
+.param EXT=1
+.param VTHEXT=30m
+.param TSTOP=0.5
+
+* ===== 01 Light sensing and reset =====
+* photodiode PD1 = light current source + diode
+IPD1 0 VMEM1 PULSE({IPH} {IPH2} 0.2 1m 1m 0.2 1000)
+DPD1 VMEM1 0 DPD
+CM1 VMEM1 0 {CM1} IC=0
+XUcmp1 VMEM1 VTH OUT1 VCC CMP
+RD1 OUT1 DLY1 {RD1}
+CD1 DLY1 0 {CD1} IC=0
+XUinv1 OUT1 GQD1 VCC INVS
+MQd1 DLY1 GQD1 0 0 NM W=100u L=100u
+XUbuf1 DLY1 GQR1 VCC BUFS
+MQr1 VMEM1 GQR1 0 0 NM W=100u L=100u
+CDEC1 VCC 0 {CDEC1} IC={VCC}
+
+* ===== 02 Shared supply and reference =====
+VSUP VCC 0 {VCC}
+CBULK VCC 0 {CBULK} IC={VCC}
+RTH1 VCC VTH {RTH1}
+RTH2 VTH 0 {RTH2}
+CTH VTH 0 {CTH} IC={EXT*VTHEXT+(1-EXT)*VCC*RTH2/(RTH1+RTH2)}
+VEXT VX 0 {VTHEXT}
+REXT VX VTH {1+(1-EXT)*1e12}
+
+* ===== Part models (no need to edit) =====
+* TLV3691: 17 mV hysteresis, about 40 us delay
+.subckt CMP inp inn out vcc
+IQ vcc 0 75n
+S1 one c1 inp inn SCMP
+V1 one 0 1
+R1 c1 0 1k
+R2 c1 c2 1Meg
+C2 c2 0 58p
+B1 o1 0 V=V(vcc)*(0.5+0.5*tanh(20*(V(c2)-0.5)))
+RO o1 out 1k
+.ends
+* Schmitt inputs, thresholds set for VCC near 1.2 V
+.subckt BUFS in out vcc
+S1 one c1 in 0 SLOG
+V1 one 0 1
+R1 c1 0 10k
+C1 c1 0 1p
+B1 o1 0 V=V(vcc)*V(c1)
+RO o1 out 100
+CIN in 0 2p
+.ends
+.subckt INVS in out vcc
+S1 one c1 in 0 SLOG
+V1 one 0 1
+R1 c1 0 10k
+C1 c1 0 1p
+B1 o1 0 V=V(vcc)*(1-V(c1))
+RO o1 out 100
+CIN in 0 2p
+.ends
+.model SCMP SW(Ron=1 Roff=1G Vt=0 Vh=8.5m)
+.model SLOG SW(Ron=1 Roff=1G Vt=0.635 Vh=0.145)
+.model NM NMOS(Level=1 VTO=0.7 KP=88m CGSO=0.3u)
+.model DPD D(IS=3.6e-14 N=1.2)
+
+* ===== Run =====
+.tran 2u {TSTOP} 0 2u UIC
+* LTspice only: delete the first * below to compare several values in one plot
+*.step param RD1 list 82k 820k 8.2Meg
+*.step param CM1 list 10n 47n 100n
+*.step param IPH list 30n 100n 300n
+
+.meas tran period TRIG V(OUT1) VAL=0.6 RISE=2 TARG V(OUT1) VAL=0.6 RISE=3
+.meas tran width TRIG V(OUT1) VAL=0.6 RISE=2 TARG V(OUT1) VAL=0.6 FALL=2
+.end
