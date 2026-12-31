@@ -1,0 +1,46 @@
+Board,Ref,Qty,Value,Footprint,Specification
+Eye,D1,2,SFH 2704,SFH2704,K toward board top on rear face
+Eye,U1,2,OPA2379AIDCNR,DCN8,Pin 1 marker per TI DCN
+Eye,R3,2,47M,0805,1% low excess noise
+Eye,C2,2,680p,0603,C0G 5% 25V
+Eye,C3,2,100n,1206,C0G 5% 16V
+Eye,C4,2,100n,1206,C0G 5% 16V
+Eye,R4,2,2.2M,0603,1% 50V
+Eye,R8,2,4.7M,0603,1% AC recovery path
+Eye,R5,2,100M,0805,1% low excess noise
+Eye,C5,2,330p,0603,C0G 5% 25V
+Eye,R6,2,330k,0603,1% 50V
+Eye,C6,2,100n,1206,C0G 5% 16V
+Eye,R7,2,4.7k,0603,1% 50V
+Eye,R1,2,1.5M,0603,1% 50V
+Eye,R2,2,1M,0603,1% 50V
+Eye,C1,2,1u,0603,X7R 10V 10%
+Eye,C7,2,100n,0603,X7R 10V 10%
+Eye,C8,2,2.2u,0805,X7R 10V 10%
+Link,M1,1,MDBT42Q-512KV2,MDBT42Q,"Raytac chip antenna, LDO mode"
+Link,Y1,1,32.768kHz,X3215,ABS07-32.768KHZ-7-T 7pF
+Link,C1,1,10p,0402,C0G 2% tune for 7pF CL
+Link,C2,1,10p,0402,C0G 2% tune for 7pF CL
+Link,C3,1,100n,0603,X7R 10V 10%
+Link,C4,1,4.7u,0805,X7R 10V 10%
+Link,R1,1,220R,0603,1% 50V
+Link,R2,1,220R,0603,1% 50V
+Link,U1,1,ST25DV04KC-IE8T3,TSSOP8,28.5pF tag
+Link,C5,1,100n,0603,X7R 10V 10%
+Link,R3,1,10k,0603,1% 50V
+Link,R4,1,10k,0603,1% 50V
+Link,C6,1,6.8p,0603,C0G 0.25pF tune on assembled unit
+Link,R6,1,2.7k,0603,"NFC only, omit R5"
+Link,D1,1,BAT54ZFILM,SOD123,ST SOD-123 K to reservoir
+Link,C8,1,100u,1206,"TDK C3216X5R1A107M160AC, verify combined >=150uF at NFC startup"
+Link,C9,1,100u,1206,"TDK C3216X5R1A107M160AC, verify combined >=150uF at NFC startup"
+Link,C10,1,100u,1206,"TDK C3216X5R1A107M160AC, verify combined >=150uF at NFC startup"
+Link,C14,1,100u,1206,"TDK C3216X5R1A107M160AC, verify combined >=150uF at NFC startup"
+Link,U2,1,TLV3012BIDBVR,DBV6,
+Link,R7,1,1.87M,0603,"NFC 1.87M, Solar 2.49M, both 1%"
+Link,R8,1,1.62M,0603,1% 50V
+Link,R9,1,10M,0603,1% 50V
+Link,C11,1,100n,0603,X7R 10V 10%
+Link,U3,1,TPS7A0222PDBVR,DBV5,2.2 V LDO
+Link,C12,1,2.2u,0805,X7R 10V 10%
+Link,C13,1,4.7u,0805,X7R 10V 10%

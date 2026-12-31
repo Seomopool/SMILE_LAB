@@ -1,0 +1,12 @@
+part,x_mm,y_mm,z_mm,volume_mm3,solids
+Tissue_jaw,19.8,28.0,5.0,1397.69,1
+Window_reference_jaw,41.2,28.0,6.3,2254.0,1
+Eye_lid_2x,19.6,19.6,0.8,305.78,1
+Gap_3mm,19.8,7.6,3.0,419.25,1
+Gap_5mm,19.8,7.6,5.0,698.75,1
+Gap_8mm,19.8,7.6,8.0,1118.0,1
+NFC_carrier,31.6,59.2,2.0,2346.74,1
+Solar_carrier,31.6,51.9,2.0,2209.73,1
+Storage_carrier,28.0,59.0,2.4,2516.18,1
+NFC_backplate,27.5,65.5,1.6,1837.72,1
+PV_backplate,64.5,61.7,1.6,3586.0,1

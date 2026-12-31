@@ -1,0 +1,21 @@
+case,reference,trials,seconds,reports,coverage_pct,median_error,mae,within3_all_pct,bad10
+stationary,enabled,64,2112,2112,100.0,0.321,0.447,100.0,0
+stationary,disabled,64,2112,2112,100.0,0.321,0.446,100.0,0
+half contrast,enabled,64,2112,2112,100.0,0.444,0.526,100.0,0
+half contrast,disabled,64,2112,2112,100.0,0.441,0.509,100.0,0
+dim,enabled,64,2112,0,0.0,,,0.0,0
+dim,disabled,64,2112,0,0.0,,,0.0,0
+shadow matched,enabled,64,2112,2112,100.0,0.415,0.528,99.95,0
+shadow matched,disabled,64,2112,1038,49.15,5.162,20.969,16.38,392
+shadow 20pct mismatch,enabled,64,2112,2056,97.35,0.62,0.878,94.03,4
+shadow 20pct mismatch,disabled,64,2112,1006,47.63,5.232,21.971,18.37,361
+large shadow,enabled,64,2112,0,0.0,,,0.0,0
+large shadow,disabled,64,2112,2112,100.0,28.882,32.15,3.12,1913
+bright overload,enabled,64,2112,0,0.0,,,0.0,0
+bright overload,disabled,64,2112,0,0.0,,,0.0,0
+null,enabled,64,2112,0,0.0,,,,
+null,disabled,64,2112,0,0.0,,,,
+null shared shadow,enabled,64,2112,0,0.0,,,,
+null shared shadow,disabled,64,2112,2112,100.0,,,,
+null local motion,enabled,64,2112,2112,100.0,,,,
+null local motion,disabled,64,2112,2112,100.0,,,,

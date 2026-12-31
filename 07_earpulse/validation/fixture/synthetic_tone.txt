@@ -1,0 +1,17 @@
+Synthetic SPICE replay, repeated and noise added. Expected pass.
+Channels                    LT        PT        LR        PR
+Mean V                    1.2827    0.8848    1.2827    0.8848
+Peak at test tone mV      1.0867   16.6040    0.0460    0.0106
+Residual RMS mV           0.7241    0.6203    0.8767    0.6126
+Slope mV/s               -0.0007    0.0044    0.0014    0.0023
+Approximate mean photocurrent (nA)     8.467     8.467
+One-second reports    18 of 18   median bpm 72.0   median score 97.0
+[pass] ADC headroom
+[pass] Light near design point
+[pass] Channel match
+[pass] Quiet reference
+[pass] Residual PPG RMS
+[pass] Drift below 0.5 mV/s
+[pass] Tone amplitude within 20%
+[pass] Within 3 bpm on at least 15 of 18 ticks
+Pass criteria apply to a stationary bench fixture only.

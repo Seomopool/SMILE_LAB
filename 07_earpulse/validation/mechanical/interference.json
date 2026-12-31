@@ -1,0 +1,58 @@
+[
+  {
+    "assembly": "Clip_3mm",
+    "items": 56,
+    "pairs": 1540,
+    "solid_tests": 58,
+    "intersections": 0
+  },
+  {
+    "assembly": "Clip_5mm",
+    "items": 56,
+    "pairs": 1540,
+    "solid_tests": 59,
+    "intersections": 0
+  },
+  {
+    "assembly": "Clip_8mm",
+    "items": 56,
+    "pairs": 1540,
+    "solid_tests": 59,
+    "intersections": 0
+  },
+  {
+    "assembly": "NFC_carrier",
+    "items": 53,
+    "pairs": 1378,
+    "solid_tests": 4,
+    "intersections": 0
+  },
+  {
+    "assembly": "Solar_carrier",
+    "items": 67,
+    "pairs": 2211,
+    "solid_tests": 2,
+    "intersections": 0
+  },
+  {
+    "assembly": "Solar_storage",
+    "items": 6,
+    "pairs": 15,
+    "solid_tests": 3,
+    "intersections": 0
+  },
+  {
+    "assembly": "Tag_NFC",
+    "items": 110,
+    "pairs": 5995,
+    "solid_tests": 103,
+    "intersections": 0
+  },
+  {
+    "assembly": "Tag_PV",
+    "items": 130,
+    "pairs": 8385,
+    "solid_tests": 104,
+    "intersections": 0
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "board": "Eye",
+    "layers": 2,
+    "pads": 46,
+    "vias": 13,
+    "nets": 10,
+    "isolated_NC_pads": 0,
+    "opens": 0,
+    "shorts": 0,
+    "orphan_copper_mm2": 0,
+    "min_different_net_mm": 0.17
+  },
+  {
+    "board": "Link",
+    "layers": 4,
+    "pads": 130,
+    "vias": 38,
+    "nets": 24,
+    "isolated_NC_pads": 27,
+    "opens": 0,
+    "shorts": 0,
+    "orphan_copper_mm2": 0,
+    "min_different_net_mm": 0.1675
+  },
+  {
+    "board": "Sun",
+    "layers": 2,
+    "pads": 52,
+    "vias": 19,
+    "nets": 11,
+    "isolated_NC_pads": 1,
+    "opens": 0,
+    "shorts": 0,
+    "orphan_copper_mm2": 0,
+    "min_different_net_mm": 0.17
+  },
+  {
+    "board": "Loop",
+    "layers": 2,
+    "pads": 2,
+    "vias": 2,
+    "nets": 1,
+    "isolated_NC_pads": 0,
+    "opens": 0,
+    "shorts": 0,
+    "orphan_copper_mm2": 0,
+    "min_different_net_mm": null
+  }
+]

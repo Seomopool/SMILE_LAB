@@ -1,0 +1,20 @@
+Reference,Quantity,Value or MPN,Prototype selection,Connections
+D1,1,SFH 2704,ams OSRAM SMD,K to SUM and A to REF
+U1,1,OPA2379AIDR,TI SOIC-8,1 TIA / 2 SUM / 3 REF / 4 GND / 5 REF / 6 INV / 7 GAIN / 8 2V
+U2,1,TLV3691IDCKR,TI SC70-5,1 PPG / 2 GND / 3 BASE / 4 EDGE / 5 2V
+R1,1,1.5 Mohm,1% metal film,2V to REF
+R2,1,1 Mohm,1% metal film,REF to GND
+R3,1,47 Mohm,1% low excess noise,TIA to SUM
+R4,1,470 kohm,1% metal film,HP to INV
+R5,1,47 Mohm,1% low excess noise,GAIN to INV
+R6,1,100 kohm,1% metal film,GAIN to PPG
+R7,1,4.7 Mohm,1% metal film,PPG to BASE
+C1,1,1 uF,X7R 10V effective value at 0.8V,REF to GND
+C2,1,680 pF,C0G 5% 16V or higher,TIA to SUM
+C3,1,1 uF,Low leakage film 5% bench part 10V or higher,TIA to HP
+C4,1,680 pF,C0G 5% 16V or higher,GAIN to INV
+C5,1,330 nF,Film 5% 10V or higher,PPG to REF
+C6,1,100 nF,Film or C0G 5% 10V or higher,BASE to REF
+C7,1,100 nF,X7R 10V at U1,2V to GND
+C8,1,100 nF,X7R 10V at U2,2V to GND
+C9,1,4.7 uF,X7R 10V at supply entry,2V to GND

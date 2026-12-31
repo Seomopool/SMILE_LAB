@@ -1,0 +1,775 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>hardware/Sun/Sun.kicad_sch</source>
+    <date>2026-12-31T02:07:04</date>
+    <tool>Eeschema 10.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>EarPulse  /  Solar boost and storage</title>
+        <company/>
+        <rev>A1</rev>
+        <date/>
+        <source>Sun.kicad_sch</source>
+        <comment number="1" value="Research prototype     |     Bench review only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>10u</value>
+      <footprint>EP:0805</footprint>
+      <fields>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_C1" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a28f1bf3-d648-5c02-a3bf-c9a299e6adee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>10n</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_C2" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d4aa8ae-f5b0-51be-9e28-53fe26c50181</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_C3" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>814e28b1-1ae5-5940-9f8f-9651c1559b53</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>10u</value>
+      <footprint>EP:0805</footprint>
+      <fields>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_C4" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c9d9003-1c58-54f6-b7b1-dcb2c4fc00f4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>10u</value>
+      <footprint>EP:0805</footprint>
+      <fields>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_C5" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b883bb41-d924-5060-8342-ee3cc255e9d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>CELL</value>
+      <footprint>EP:P2</footprint>
+      <fields>
+        <field name="Footprint">EP:P2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_J1" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17de6ec2-857c-5b45-8670-66a6fc28f813</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>2x GA109F</value>
+      <footprint>EP:P3</footprint>
+      <fields>
+        <field name="Footprint">EP:P3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_J2" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>da24dc73-c753-5363-a5fd-da4f3052ca14</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>TO LINK</value>
+      <footprint>EP:P2</footprint>
+      <fields>
+        <field name="Footprint">EP:P2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_J3" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>23f1ea14-031e-5069-a330-41ca9d3d792a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>22uH</value>
+      <footprint>EP:L3030</footprint>
+      <fields>
+        <field name="Footprint">EP:L3030</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_L1" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c750c0e7-fbc5-5bbc-813a-421d965ca0b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>2M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R1" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>711e4a4b-4801-52a9-9f84-e98492735585</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>8.06M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R2" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2178e2fd-1ed6-5b26-8311-aee11ddadb09</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>5.11M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R3" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15431734-999f-56cf-b873-e7a51bc7268f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>4.75M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R4" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e980b86e-58a8-5fd6-89e5-1754a0edef48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>4.99M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R5" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72b0a1a5-a5f7-5dad-895c-d86287816988</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>4.87M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R6" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44be6969-873d-5dc5-9d4f-8a36b2943de9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>200k</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R7" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c877af6e-bae6-5102-91c8-9937d547d091</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>200k</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_R8" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c69ccec9-24e1-5453-9ff9-2292a7c9a407</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>BQ25504RGTR</value>
+      <footprint>EP:RGT16</footprint>
+      <fields>
+        <field name="Footprint">EP:RGT16</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Sun_U1" description=""/>
+      <property name="Sheetname" value="Sun"/>
+      <property name="Sheetfile" value="Sun.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de5f8e63-d49d-564c-8ee0-e00025498495</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="1"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="17"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="EP" part="Sun_C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10n</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_C4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_C5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">CELL</field>
+        <field name="Footprint">EP:P2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PV" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">2x GA109F</field>
+        <field name="Footprint">EP:P3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="MID" type="passive"/>
+        <pin num="3" name="CAP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_J3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">TO LINK</field>
+        <field name="Footprint">EP:P2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="STORE" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_L1">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">22uH</field>
+        <field name="Footprint">EP:L3030</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">8.06M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">5.11M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.75M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.99M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.87M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">200k</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_R8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">200k</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Sun_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BQ25504RGTR</field>
+        <field name="Footprint">EP:RGT16</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VSS" type="passive"/>
+        <pin num="2" name="VIN_DC" type="passive"/>
+        <pin num="3" name="VOC_SAMP" type="input"/>
+        <pin num="4" name="VREF_SAMP" type="input"/>
+        <pin num="5" name="OT_PROG" type="input"/>
+        <pin num="6" name="VBAT_OV" type="input"/>
+        <pin num="7" name="VRDIV" type="output"/>
+        <pin num="8" name="VBAT_UV" type="input"/>
+        <pin num="9" name="OK_HYST" type="input"/>
+        <pin num="10" name="OK_PROG" type="input"/>
+        <pin num="11" name="VBAT_OK" type="passive"/>
+        <pin num="12" name="AVSS" type="passive"/>
+        <pin num="13" name="VSS" type="passive"/>
+        <pin num="14" name="VBAT" type="passive"/>
+        <pin num="15" name="VSTOR" type="passive"/>
+        <pin num="16" name="LBST" type="passive"/>
+        <pin num="17" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="EP">
+      <uri>${KIPRJMOD}/EP.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/CAP" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="CAP_3" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="VBAT_14" pintype="passive"/>
+    </net>
+    <net code="2" name="/DIV" class="Default">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="VRDIV_7" pintype="output"/>
+    </net>
+    <net code="3" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VSS_1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="OK_PROG_10" pintype="input"/>
+      <node ref="U1" pin="12" pinfunction="AVSS_12" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="VSS_13" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="EP_17" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="OT_PROG_5" pintype="input"/>
+      <node ref="U1" pin="9" pinfunction="OK_HYST_9" pintype="input"/>
+    </net>
+    <net code="4" name="/HOLD" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="VREF_SAMP_4" pintype="input"/>
+    </net>
+    <net code="5" name="/MID" class="Default">
+      <node ref="J2" pin="2" pinfunction="MID_2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="/OC" class="Default">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VOC_SAMP_3" pintype="input"/>
+    </net>
+    <net code="7" name="/OV" class="Default">
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="VBAT_OV_6" pintype="input"/>
+    </net>
+    <net code="8" name="/PV" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="PV_1" pintype="passive"/>
+      <node ref="L1" pin="1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="VIN_DC_2" pintype="passive"/>
+    </net>
+    <net code="9" name="/STORE" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="STORE_1" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="VSTOR_15" pintype="passive"/>
+    </net>
+    <net code="10" name="/SW" class="Default">
+      <node ref="L1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="LBST_16" pintype="passive"/>
+    </net>
+    <net code="11" name="/UV" class="Default">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="VBAT_UV_8" pintype="input"/>
+    </net>
+    <net code="12" name="unconnected-(U1-VBAT_OK-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="VBAT_OK_11" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

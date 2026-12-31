@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.kicad_prl
+*.kicad_lock
+~*.lck
+*-backups/
+.DS_Store
+tmp/
+ear-capture.bin
+EarPulse-A1.zip
+.venv/

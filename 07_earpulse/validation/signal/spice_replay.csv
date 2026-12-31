@@ -1,0 +1,4 @@
+case,seconds,spikes,valid_pct,median_bpm
+Nominal,25,30,100.0,72
+Flicker,25,0,0.0,0
+Strong,25,30,100.0,72

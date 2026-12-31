@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>hardware/Eye/Eye.kicad_sch</source>
+    <date>2026-12-31T02:16:15</date>
+    <tool>Eeschema 10.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>EarPulse  /  Optical head    ·    assemble two</title>
+        <company/>
+        <rev>A1</rev>
+        <date/>
+        <source>Eye.kicad_sch</source>
+        <comment number="1" value="Research prototype     |     Bench review only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1u</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C1" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f80121e6-af81-5c85-b529-e002a2e94191</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>680p</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C2" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>daaa3ca3-fe9b-5398-b83f-5ba8dfaff359</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>EP:1206</footprint>
+      <fields>
+        <field name="Footprint">EP:1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C3" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1de0c02f-9885-5718-aee0-df6afe959bd6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <footprint>EP:1206</footprint>
+      <fields>
+        <field name="Footprint">EP:1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C4" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2db09110-ed6a-5037-b709-1ed02cca1c41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>330p</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C5" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b530c2b-2919-5766-990f-01a7a7e3308b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100n</value>
+      <footprint>EP:1206</footprint>
+      <fields>
+        <field name="Footprint">EP:1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C6" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>489d4d44-f37f-5026-b842-2d822d5f0bbf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100n</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C7" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>af4436b8-72fa-535c-9b29-76639a42a98b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>2.2u</value>
+      <footprint>EP:0805</footprint>
+      <fields>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_C8" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1391ad44-899b-56de-bfc6-7aaecb99364b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>SFH 2704</value>
+      <footprint>EP:SFH2704</footprint>
+      <fields>
+        <field name="Footprint">EP:SFH2704</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_D1" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a5390ee-1c50-5c6d-9602-dbfc294282aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>HEAD</value>
+      <footprint>EP:P4</footprint>
+      <fields>
+        <field name="Footprint">EP:P4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_J1" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4579e238-ccab-50b7-948a-6e5752521595</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1.5M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R1" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f01b3a0-09d1-53e0-95c2-a1d5dfc22c55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>1M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R2" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7da98468-01ef-5de4-85df-914c7cdec363</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>47M</value>
+      <footprint>EP:0805</footprint>
+      <fields>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R3" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>40f4702a-e76a-54e8-a216-cb40b89f5f7b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>2.2M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R4" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>782f3531-6272-5b11-9805-cee5eccdca04</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>100M</value>
+      <footprint>EP:0805</footprint>
+      <fields>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R5" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0df61de5-1993-519b-ad46-d733fd17f20f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>330k</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R6" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28034968-b824-531d-976f-c1250696305a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>4.7k</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R7" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef20f03f-4e87-5c5d-aae0-fa0e305c88e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>4.7M</value>
+      <footprint>EP:0603</footprint>
+      <fields>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_R8" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80917595-a188-5b50-9d02-307b3b7305fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>OPA2379AIDCNR</value>
+      <footprint>EP:DCN8</footprint>
+      <fields>
+        <field name="Footprint">EP:DCN8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Eye_U1" description=""/>
+      <property name="Sheetname" value="Eye"/>
+      <property name="Sheetfile" value="Eye.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a44c52e-3181-5402-96b4-97bbbf7ade59 bf3d9820-ce3f-51ac-8caa-b12c7c8fcbee 2babf7d0-0267-5f3f-8dd9-9f50a5d12a2c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="EP" part="Eye_C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">680p</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">EP:1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">EP:1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">330p</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C6">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">EP:1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C7">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_C8">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2.2u</field>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_D1">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SFH 2704</field>
+        <field name="Footprint">EP:SFH2704</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">HEAD</field>
+        <field name="Footprint">EP:P4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="LIGHT" type="passive"/>
+        <pin num="3" name="PPG" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1.5M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47M</field>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2.2M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100M</field>
+        <field name="Footprint">EP:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330k</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_R8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7M</field>
+        <field name="Footprint">EP:0603</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="EP" part="Eye_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">OPA2379AIDCNR</field>
+        <field name="Footprint">EP:DCN8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUTA" type="output"/>
+        <pin num="2" name="IN-A" type="input"/>
+        <pin num="3" name="IN+A" type="input"/>
+        <pin num="4" name="V-" type="passive"/>
+        <pin num="5" name="IN+B" type="input"/>
+        <pin num="6" name="IN-B" type="input"/>
+        <pin num="7" name="OUTB" type="output"/>
+        <pin num="8" name="V+" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="EP">
+      <uri>${KIPRJMOD}/EP.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/GAIN" class="Default">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="OUTB_7" pintype="output"/>
+    </net>
+    <net code="2" name="/GND" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="V-_4" pintype="passive"/>
+    </net>
+    <net code="3" name="/HP" class="Default">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/INV" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="IN-B_6" pintype="input"/>
+    </net>
+    <net code="5" name="/LIGHT" class="Default">
+      <node ref="J1" pin="2" pinfunction="LIGHT_2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="/PPG" class="Default">
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="PPG_3" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="7" name="/REF" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="IN+A_3" pintype="input"/>
+      <node ref="U1" pin="5" pinfunction="IN+B_5" pintype="input"/>
+    </net>
+    <net code="8" name="/SUM" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="IN-A_2" pintype="input"/>
+    </net>
+    <net code="9" name="/TIA" class="Default">
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="OUTA_1" pintype="output"/>
+    </net>
+    <net code="10" name="/VDD" class="Default">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="V+_8" pintype="passive"/>
+    </net>
+  </nets>
+</export>

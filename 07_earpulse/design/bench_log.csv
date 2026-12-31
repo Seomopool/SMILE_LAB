@@ -1,0 +1,1 @@
+run_id,board_serial,variant,image_sha256,fixture_gap_mm,sample_id,filter_OD,light_spectrum,condition,tone_Hz,peak_percent,source_V,source_limit_uA,panel_uW,cell_low_V,cell_high_V,VIN_on_V,VIN_off_V,VDD_min_V,boot_s,resets,LT_V,LR_V,PT_mV_peak,PR_mV_peak,PT_rms_residual_mV,seconds,reports,within_3_bpm,false_reports,gaps,adc_faults,RF_packets,capture_file,notes

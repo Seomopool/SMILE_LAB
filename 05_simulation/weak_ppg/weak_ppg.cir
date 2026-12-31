@@ -1,0 +1,59 @@
+NanoEye weak PPG / one optical path / 2 V / ngspice
+* Built-in one-pole surrogate. run.py optionally substitutes TI SBOM496.
+* BEGIN SURROGATE
+.subckt OPA2379 p m vp vm out
+Ecore int 0 p m 1e6
+Rdom int pole 1meg
+Cdom pole 0 1.76839u
+Eout out 0 pole 0 1
+Iq vp vm 2.9u
+.ends
+* END SURROGATE
+.options abstol=1e-15 reltol=1e-6 vntol=1e-8 gmin=1e-14
+VDD vdd 0 2
+R1 vdd ref 1.5meg
+R2 ref 0 1meg
+C1 ref 0 1u
+C7 vdd 0 100n
+C8 vdd 0 100n
+C9 vdd 0 4.7u
+* SFH 2704 cathode = sum, anode = ref. Pulse reduces transmission.
+Idc sum ref DC 8.47n AC 1
+Ipulse ref sum SIN(0 8.47p 1.2)
+Iflick sum ref SIN(0 423.5p 120)
+Rsh sum ref 1g
+Cd sum ref 13.4p
+Cstray sum 0 10p
+XU1A ref sum vdd 0 tia OPA2379
+R3 tia sum 47meg
+C2 tia sum 680p
+C3 tia hp 1u
+R4 hp inv 470k
+XU1B ref inv vdd 0 gain OPA2379
+R5 gain inv 47meg
+C4 gain inv 680p
+R6 gain ppg 100k
+C5 ppg ref 330n
+R7 ppg base 4.7meg
+C6 base ref 100n
+* TLV3691 IN+=ppg IN-=base. Comparator switching evaluated separately.
+Icomp vdd 0 75n
+Iplus ppg 0 30p
+Iminus base 0 30p
+.control
+set wr_singlescale
+set wr_vecnames
+op
+print v(ref) v(tia) v(gain) v(ppg) v(base) i(vdd)
+ac dec 100 0.01 1000000
+let trans=mag(v(ppg)-v(base))
+let stage=mag(v(tia)-v(ref))
+wrdata ac.dat trans stage
+noise v(ppg,base) Idc dec 50 0.05 1000
+setplot noise2
+print onoise_total
+tran 0.25m 7 2 0.25m
+wrdata trace.dat v(tia) v(ppg) v(base) v(gain)
+quit
+.endc
+.end

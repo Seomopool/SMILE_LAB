@@ -1,0 +1,8 @@
+   text	   data	    bss	    dec	    hex	filename
+   4228	     72	    116	   4416	   1140	build/BUILD_NFC.elf
+   text	   data	    bss	    dec	    hex	filename
+   3936	     72	    160	   4168	   1048	build/BUILD_SOLAR.elf
+   text	   data	    bss	    dec	    hex	filename
+   3296	     72	   7784	  11152	   2b90	build/BUILD_CAPTURE.elf
+   text	   data	    bss	    dec	    hex	filename
+   2340	     72	      8	   2420	    974	build/FACTORY_FTM.elf

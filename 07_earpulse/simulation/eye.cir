@@ -1,0 +1,53 @@
+EarPulse A1 / Eye with Link supply feed, one head
+* Use TI SBOM496 OPA2379.LIB. Pin order noninverting, inverting, V+, V-, out.
+.include OPA2379.LIB
+.options abstol=1e-15 reltol=1e-6 vntol=1e-8 gmin=1e-14
+Vreg rail 0 DC 2.2
+Rlink rail vdd 220
+R1 vdd ref 1.5meg
+R2 ref 0 1meg
+C1 ref 0 1u
+C7 vdd 0 100n
+C8 vdd 0 2.2u
+* Differential photocurrent from K to A. Rising absorption reduces light.
+Idc sum ref DC 8.47n AC 1
+Ipulse ref sum SIN(0 8.47p 1.2)
+Iflick sum ref SIN(0 423.5p 120)
+Rsh sum ref 1g
+Cd sum ref 13.4p
+Cstray sum 0 10p
+XU1A ref sum vdd 0 tia OPA2379
+R3 tia sum 47meg
+C2 tia sum 680p
+C3 tia hp 100n
+C4 tia hp 100n
+R4 hp inv 2.2meg
+R8 hp ref 4.7meg
+XU1B ref inv vdd 0 gain OPA2379
+R5 gain inv 100meg
+C5 gain inv 330p
+R6 gain ppg 330k
+C6 ppg ref 100n
+R7 tia light 4.7k
+* Estimate wire and input capacitance. No ADC kickback or random time noise.
+Cwire1 ppg 0 25p
+Cwire2 light 0 25p
+.control
+set wr_singlescale
+set wr_vecnames
+op
+print v(vdd) v(ref) v(light) v(gain) v(ppg) i(vreg)
+ac dec 100 0.01 1000000
+let trans=mag(v(ppg))
+let stage=mag(v(light))
+wrdata ac.dat trans stage
+noise v(ppg) Idc dec 50 0.05 1000
+setplot noise2
+print onoise_total
+setplot noise1
+wrdata noise.dat onoise_spectrum
+tran 0.25m 8 3 0.25m
+wrdata trace.dat v(light) v(ppg) v(gain) v(ref)
+quit
+.endc
+.end

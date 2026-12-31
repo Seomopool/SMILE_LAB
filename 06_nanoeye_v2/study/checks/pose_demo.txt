@@ -1,0 +1,61 @@
+Passed 108 Python / C++ classifier vectors in 27 options × windows
+Simulated option I, 500 ms, 300 lx, 2 m. Target: stand
+Calibrated contrast by physical diode, in front-view order
+ +0.00  +0.15  +0.22  +0.02
+ +0.06  +0.41  +0.47  +0.10
+ +0.05  +0.32  +0.33  +0.06
+ +0.01  +0.19  +0.18  +0.00
+Integer scores [1796241, 1388592, 2184753, -486171]
+Highest of four proxy classes: both up
+Assumes one person. No validated empty-scene rejection or hardware accuracy. 
+Simulated option I, 500 ms, 300 lx, 2 m. Target: wide
+Calibrated contrast by physical diode, in front-view order
+ +0.00  +0.04  +0.04  -0.00
+ +0.11  +0.34  +0.32  +0.12
+ +0.01  +0.29  +0.26  +0.00
+ +0.01  +0.18  +0.16  +0.01
+Integer scores [1371217, 3164477, 968794, -610350]
+Highest of four proxy classes: arms wide
+Assumes one person. No validated empty-scene rejection or hardware accuracy. 
+Simulated option I, 500 ms, 300 lx, 2 m. Target: up
+Calibrated contrast by physical diode, in front-view order
+ +0.03  +0.12  +0.12  +0.03
+ +0.02  +0.30  +0.30  +0.02
+ +0.00  +0.25  +0.27  +0.01
+ +0.00  +0.16  +0.17  +0.02
+Integer scores [1298748, 988913, 2900086, -302482]
+Highest of four proxy classes: both up
+Assumes one person. No validated empty-scene rejection or hardware accuracy. 
+Simulated option I, 500 ms, 300 lx, 2 m. Target: sit
+Calibrated contrast by physical diode, in front-view order
+ +0.00  -0.00  -0.00  -0.00
+ +0.00  +0.11  +0.17  +0.01
+ +0.02  +0.33  +0.46  +0.07
+ +0.03  +0.20  +0.22  +0.05
+Integer scores [1005231, 120549, 404294, 3360197]
+Highest of four proxy classes: sit-like
+Assumes one person. No validated empty-scene rejection or hardware accuracy. 
+Simulated option I, 500 ms, 300 lx, 2 m. Target: empty
+Calibrated contrast by physical diode, in front-view order
+ -0.00  -0.00  +0.00  -0.00
+ -0.01  -0.00  -0.00  +0.01
+ +0.00  -0.00  -0.00  +0.00
+ -0.00  +0.00  +0.00  +0.00 REJECT • small spatial contrast. Check occupancy and lighting.
+Simulated option I, 500 ms, 300 lx, 2 m. Target: up
+Calibrated contrast by physical diode, in front-view order
+ +0.03  +0.12  +0.12  +0.03
+ +0.02  +0.30  +0.30  +0.02
+ +0.00  +0.25  +0.27  +0.01
+ +0.00  +0.16  +0.17  +0.02
+Vote shares 0.207,0.071,0.706,0.016
+Highest of four proxy classes: both up
+Assumes one person. No validated empty-scene rejection or hardware accuracy.
+Simulated option I, 500 ms, 300 lx, 2 m. Target: wide
+Calibrated contrast by physical diode, in front-view order
+ +0.00  +0.04  +0.04  -0.00
+ +0.11  +0.34  +0.32  +0.12
+ +0.01  +0.29  +0.26  +0.00
+ +0.01  +0.18  +0.16  +0.01
+Vote shares 0.079,0.796,0.099,0.027
+Highest of four proxy classes: arms wide
+Assumes one person. No validated empty-scene rejection or hardware accuracy.

@@ -1,0 +1,5 @@
+C mock PASS. Factory idempotence, status, busy, four I/O failure paths, bounded polling, packet equivalence, 230400 ADC stress frames.
+Java PASS. Received 72 bpm, matching service UUID, signed byte fields, invalid state, 104 bit flips, UID and NFC-V commands.
+advertising PDU before radio CRC 42 25 01 02 03 04 05 c6 1e 21 11 09 79 7e a8 f1 19 8c c0 44 ae 40 f0 4c b7 9e a1 01 e7 b1 48 61 4c 03 11 00 80 80 bd
+mailbox a1 01 e7 b1 48 61 4c 03 11 00 80 80 bd
+invalid optical input a1 16 ff ff 00 00 00 00 00 00 00 00 4b

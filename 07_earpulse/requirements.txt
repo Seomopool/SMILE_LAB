@@ -1,0 +1,14 @@
+# Python 3.12, pinned versions for recreating every software check and figure
+numpy==2.3.5
+scipy==1.18.1
+cadquery==2.6.1
+shapely==2.2.0
+sexpdata==1.0.2
+playwright==1.56.0
+ziglang==0.13.0
+matplotlib==3.11.2
+reportlab==5.2.0
+pypdf==7.4.2
+Pillow==13.0.0
+unicorn==2.1.4
+pyelftools==0.32

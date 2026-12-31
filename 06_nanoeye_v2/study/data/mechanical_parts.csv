@@ -1,0 +1,13 @@
+id,width_mm,height_mm,depth_mm,net_cm3,mesh_cm3,faces,watertight,valid_STEP,print_cost_model_USD,notes
+stack_tube_11p05,4.0989,4.0995,11.05,0.10195243741585236,0.10188115817439264,776,1,1,1.040780974966341,Five per stack. Adjust to measured mated length.
+CLA024_shim_1p0,26.8,21.4,1.0,0.29856577419823255,0.29856499266636427,1216,1,1,1.1194263096792931,Flat unthreaded spacer. Measure holder base and pitch first.
+CLA024_shim_2p0,26.8,21.4,2.0,0.5971315483964651,0.5971299853327285,1216,1,1,1.238852619358586,Flat unthreaded spacer. Measure holder base and pitch first.
+CLA024_shim_3p2,26.8,21.4,3.2,0.9554104774343443,0.955407990769054,1216,1,1,1.3821641909737377,Flat unthreaded spacer. Measure holder base and pitch first.
+dummy_S16,9.65,8.9,0.85,0.07300225,0.073002246032834,12,1,1,1.0292009,Solid envelope only. Center over board before dry fit.
+dummy_S24,12.65,18.9,0.85,0.20322224999999997,0.20322224547016607,12,1,1,1.0812889,Solid envelope only. Center over board before dry fit.
+dummy_P16,14.7,14.7,2.65,0.5726384999999999,0.5726385057477947,12,1,1,1.2290554,Solid envelope only. Center over board before dry fit.
+dummy_V24,10.15,9.75,0.95,0.09401437499999998,0.09401437028691176,12,1,1,1.03760575,Solid envelope only. Center over board before dry fit.
+cap_A,27.2,27.2,7.95,4.960319538543948,4.960336471926283,4208,1,1,2.9841278154175797,Four lateral M2 nut slots. Dark opaque resin.
+cap_C,27.2,29.6,8.45,5.3297964088531025,5.329809343734862,4152,1,1,3.131918563541241,Four lateral M2 nut slots. Dark opaque resin.
+cap_E,27.2,27.2,6.6,3.483601903648294,3.483622779072406,3928,1,1,2.393440761459318,Four lateral M2 nut slots. Dark opaque resin.
+cap_H,27.2,27.2,7.95,5.133080802543947,5.133097704116022,4108,1,1,3.053232321017579,Four lateral M2 nut slots. Dark opaque resin.

@@ -7,7 +7,7 @@ HDR = struct.Struct("<4sIIIHHIHHI")
 PINS = [f"A{i}" for i in range(14)] + ["D2", "D3"]        # ADC channel order sent by the sketch
 SENSOR = [2, 4, 6, 8, 10, 12, 14, 16, 1, 3, 5, 7, 9, 11, 13, 15]   # sensor wired to each of PINS (even row, then odd row)
 CH = [SENSOR.index(p) for p in range(1, 17)]              # channel of sensor 1..16
-VREF, TAIL = 3.3, 2000
+VREF = 3.3
 
 
 def find():
@@ -37,7 +37,7 @@ class Parser:
             if int(np.frombuffer(d, np.uint8).sum()) & 0xffffffff != chk:
                 del self.buf[:4]; self.bad += 1; continue
             del self.buf[:size]
-            out.append(dict(seq=seq, scan0=scan0, missed=missed, scan_us=scan_us, rate=rate, x=np.frombuffer(d, "<u2").reshape(ns, 16)[:, CH]))   # columns are now sensor 1..16
+            out.append(dict(seq=seq, scan0=scan0, t_us=t, missed=missed, scan_us=scan_us, rate=rate, x=np.frombuffer(d, "<u2").reshape(ns, 16)[:, CH]))   # columns are now sensor 1..16
 
 
 def rises(v, vcc):
@@ -56,7 +56,7 @@ def analyse(tail, win, rate, vcc):
         r = N.analyse(full[-rate:, c], 1 / rate, vcc)
         r["flags"] = [f for f in r["flags"] if f != "short_pulse"]
         k = rises(full[:, c], vcc) - len(tail); k = k[k >= 0]
-        r["edges"], r["seconds"], r["at"] = len(k), len(win) / rate, (k / rate).round(4).tolist()
+        r["edges"], r["seconds"], r["at"] = len(k), len(win) / rate, (k / rate).round(6).tolist()
         r["hz"] = r["edges"] / r["seconds"]
         out.append(r)
     return out
@@ -83,19 +83,24 @@ class Giga:
         while not abort():
             for b in self.p.feed(self.s.read(max(1, self.s.in_waiting))):
                 t = time.time()
-                key = (b["seq"], b["missed"])
-                if self.last and key != (self.last[0] + 1, self.last[1]):
+                key = (b["seq"], b["missed"], b["rate"])
+                if self.last and key != ((self.last[0] + 1) & 0xffffffff, *self.last[1:]):
                     self.lost += 1; self.reset()
+                if self.last is None:
+                    self.elapsed_us = 0
+                else:
+                    self.elapsed_us += (b["t_us"] - self.prev_us) & 0xffffffff
+                self.prev_us = b["t_us"]
                 self.last = key
-                if not self.parts: self.start = b["scan0"]
+                if not self.parts: self.start = self.elapsed_us / 1e6
                 self.parts.append(b["x"] * (VREF / 65535)); self.info = b
             if time.time() - t > 3: raise RuntimeError("GIGA is connected but sends no NanoEye data (is the sketch uploaded?)")
             if self.parts and sum(map(len, self.parts)) >= round(secs * self.info["rate"]):
                 x = np.vstack(self.parts); n = round(secs * self.info["rate"])
-                w, tail, t0 = x[:n], self.tail, self.start / self.info["rate"]
-                self.start += n
-                self.parts, self.tail = [x[n:]], np.vstack([tail, w])[-TAIL:]
-                return tail, w, self.info["rate"], dict(scan_us=self.info["scan_us"], missed=self.info["missed"], lost=self.lost, t0=t0)
+                w, tail, t0 = x[:n], self.tail, self.start
+                self.start += n / self.info["rate"]
+                self.parts, self.tail = [x[n:]], np.vstack([tail, w])[-self.info["rate"]:]
+                return tail, w, self.info["rate"], dict(rate=self.info["rate"], scan_us=self.info["scan_us"], missed=self.info["missed"], lost=self.lost, t0=t0)
         return None
 
 
@@ -135,15 +140,23 @@ def selftest():
     raw = b"".join(encode(x[i * 50:i * 50 + 50], i) for i in range(100) if i != 10)
     g.s, g.p, g.last = Port(), Parser(), None; g.reset(); g.window(1.0)
     assert g.lost == 1 and g.last[0] >= 50                                # window restarted after the gap
+    # A speed transition must discard any partial old window.
+    raw = encode(x[:50], 0) + b"".join(encode(x[:50], i, rate=25000) for i in range(1, 26))
+    g.s, g.p, g.last, g.lost = Port(), Parser(), None, 0; g.reset()
+    tail, w, rate, info = g.window(.05)
+    assert not len(tail) and len(w) == 1250 and rate == 25000 and info["lost"] == 1
+    fast = simulate(np.arange(25000) / 25000, np.full(16, 130.), width=45e-6, vcc=.9)
+    assert all(abs(r["edges"] - 130) <= 1 for r in analyse([], fast * (VREF / 65535), 25000, .9))
     print("giga selftest OK (simulated data only)")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["selftest"]: selftest(); sys.exit()
+    vcc = float(sys.argv[1]) if len(sys.argv) > 1 else 1.2
     g = Giga()
     try:
         while True:
             tail, w, rate, i = g.window(1.0)
-            print(" ".join(f"{q['hz']:6.1f}" for q in analyse(tail, w, rate, 1.2)), "Hz | peak V",
+            print(" ".join(f"{q['hz']:6.1f}" for q in analyse(tail, w, rate, vcc)), "Hz | peak V",
                   " ".join(f"{v:.2f}" for v in w.max(0)), i, flush=True)
     except KeyboardInterrupt: g.close()

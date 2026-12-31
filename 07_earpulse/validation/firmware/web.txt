@@ -1,0 +1,6 @@
+Scenario 0 72 bpm
+Scenario 1 72 bpm
+Scenario 2 84 bpm
+Scenario 3 — bpm
+Scenario 4 — bpm
+PASS. 6720 ADC frames equivalent between native C and Wasm, export, capture reload and rejection, variants, net selection, supply, tuning, 3 mechanical assemblies and 4 viewport widths.

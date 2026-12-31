@@ -6,8 +6,11 @@
 #include <mbed.h>
 #include "stm32h7xx_hal.h"
 
-constexpr int NCH = 16, NSCAN = 50, NBLK = 64;          // 64 blocks = 1.6 s of buffer if the PC is slow
-constexpr uint32_t RATE = 2000;                         // scans/s of all 16; pulses are ~1.7 ms, so 3+ samples each
+constexpr int NCH = 16, NSCAN = 50, NBLK = 64;          // 3200 scans of storage
+// Integer microsecond periods with exact integer rates in the NEY1 header.
+constexpr uint32_t periods[] = {16,20,25,32,40,50,64,80,100,125,160,200,250,320,400,500,625,800,1000};
+constexpr size_t lastPeriod = sizeof(periods)/sizeof(periods[0]) - 1;
+size_t speedIndex = 0;
 
 const PinName PINS[NCH] = {PC_4, PC_5, PB_0, PB_1, PC_3, PC_2, PC_0, PA_0,      // A0-A7
                            PC_2C, PC_3C, PA_1C, PA_0C, PA_4, PA_5,              // A8-A13
@@ -31,7 +34,13 @@ mbed::Ticker ticker;
 
 void onTick() { ticks++; tickFlag.set(1); }
 
+void startTicker() {
+  ticker.attach(&onTick, std::chrono::microseconds(periods[speedIndex]));
+}
+
 void sampleLoop() {
+  uint32_t previousMissed = 0;
+  unsigned overloaded = 0;
   uint32_t seq = 0, scan = 0, missed = 0, seen = ticks;
   for (;;) {
     Block &b = ring[head % NBLK];
@@ -54,9 +63,25 @@ void sampleLoop() {
       if (d > worst) worst = d > 65535 ? 65535 : d;
     }
     memcpy(b.magic, "NEY1", 4);
-    b.seq = seq++; b.nscan = NSCAN; b.nch = NCH; b.missed = missed; b.scan_us = worst; b.rate = RATE; b.sum = sum;
+    b.seq = seq++; b.nscan = NSCAN; b.nch = NCH; b.missed = missed; b.scan_us = worst; b.rate = 1000000 / periods[speedIndex]; b.sum = sum;
+    // Repeated overruns can starve the USB thread. Drop one speed step
+    // and mark a discontinuity so readers never join different time bases.
+    const bool pressure = head - tail >= NBLK - 4;
+    const bool gap = missed != previousMissed;
+    if (gap || pressure) ++overloaded;
+    else overloaded = 0;
+    previousMissed = missed;
     __DMB();
-    if (head - tail < NBLK - 1) head = head + 1;        // full: block is overwritten, PC sees the gap in seq
+    if (!gap && head - tail < NBLK - 1) head = head + 1;        // full or interrupted: skip block, PC sees the gap in seq
+    if (speedIndex < lastPeriod && overloaded >= 2) {
+      ticker.detach();
+      ++speedIndex;
+      overloaded = 0;
+      previousMissed = ++missed;
+      tickFlag.clear(1);
+      seen = ticks;
+      startTicker();
+    }
   }
 }
 
@@ -70,8 +95,15 @@ void setup() {
   HAL_SYSCFG_AnalogSwitchConfig(SYSCFG_SWITCH_PA1, SYSCFG_SWITCH_PA1_OPEN);
   HAL_SYSCFG_AnalogSwitchConfig(SYSCFG_SWITCH_PC2, SYSCFG_SWITCH_PC2_OPEN);
   HAL_SYSCFG_AnalogSwitchConfig(SYSCFG_SWITCH_PC3, SYSCFG_SWITCH_PC3_OPEN);
+  // Benchmark the actual pin sequence. Reserve 10% plus 4 us for
+  // checksum, scheduling and USB. Back off under sustained load.
+  uint32_t beginUs = micros();
+  for (int i = 0; i < 256; ++i)
+    for (int c = 0; c < NCH; ++c) adc[c]->read_u16();
+  const uint32_t budget = ((micros() - beginUs) * 11 + 2559) / 2560 + 4;
+  while (speedIndex < lastPeriod && periods[speedIndex] < budget) ++speedIndex;
   sampler.start(sampleLoop);
-  ticker.attach(&onTick, std::chrono::microseconds(1000000 / RATE));
+  startTicker();
 }
 
 void loop() {

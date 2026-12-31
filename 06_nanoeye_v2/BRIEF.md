@@ -1,0 +1,40 @@
+# NanoEye V2 persistent-mode task
+
+Use EasyEDA MCP to create a separate NanoEye V2 project. Preserve V1 and its libraries. Complete schematics, verified footprints, placement and routing for both boards. Save native designs and reopen them to verify persistence. Stop at layout review. No orders, fabrication release or instrument operation.
+
+## Design intent
+
+- Prioritize power, recognizable images, low-light sensitivity, then speed, in that order. Aim for useful 100 ms image windows while retaining 24 independent asynchronous spike outputs for SNN experiments. Report when longer windows are necessary.
+- Reusable 4×6 daughterboard with 24 solderable Vishay VEMD4010X01 (LCSC C3211077) and an adjustable M12 lens and holder. Select actual obtainable parts for indoor people/scenes at 1–5 m and outdoor scenes beyond 5 m. Keep the sensor attached and optics aligned when swapping electronics.
+- Replaceable, probe-friendly mainboard. Preserve integrate-and-fire operation. Compare optimized IAF with deliberate leaky integration (LIF) and V1 under identical conditions before choosing. Retain the existing GIGA R1 bank for 16 outputs where practical. Design and verify capture for eight additional simultaneous outputs including voltage levels and pulse widths. Document any adapter and verify it electrically.
+- Start from ../04_nanoeye/handoff/NanoEye_Claude_Handoff.md, board1, runs, giga.py and giga_nanoeye. Check actual CSV mappings and operating points. Distinguish measurements from design assumptions. Do not assume the old threshold or capacitance transfers.
+- https://www.vishay.com/docs/80134/vemd4010x01.pdf and https://commonlands.com/products/8mm-m12-lens and https://commonlands.com/products/m12-lens-holder-cla024
+- Four columns, six rows, no group power gating. Start with 2.4 × 1.5 mm pitch, long axis horizontal. Center the offset optical axes on the lens. Check actual corner illumination and tolerance budget before locking pitch. Check 12 mm holder versus suggested 13–15 mm height and obtain lens front-to-image distance. Include overall width, height and depth for both the head and the full stack. Use sensitivity.py for initial screening only. Bench-test the near-zero-bias photocurrent and threshold reach on one pixel before relying on 10 FPS.
+
+## Before committing geometry
+
+1. Check MCP capabilities and save a project checkpoint. Independently cross-check sensor variant, polarity, common terminals, pin numbering, package drawing view, optical center, window and pad geometry against primary sources. Trace all 24 pixels from scene through optical inversion, package, both mating connector views and GIGA software. Verify with an asymmetric target plan.
+2. Verify M12 thread pitch, image circle against full array diagonal including gaps and decenter, field of view, aperture, corner shading, focus travel, back focal distance through window, holder clearance, fasteners, tolerances and board stack. Record part numbers and dimensioned section. Thread size alone cannot establish coverage. If evidence is missing, seek drawings or flag the exact unresolved dimension. Check CIL081 with CLA024-LCP.
+3. Choose a keyed, mechanically supported, replaceable interconnect. Budget leakage, capacitance, contamination, humidity, crosstalk and mating forces. Keep high impedance paths short and away from outputs. Evaluate guarding and test pad loading. Keep holder loads off the sensor packages. Verify assembly, cleaning and reflow limits, ESD handling and unpowered mating procedure.
+
+## Quantitative evidence
+
+Save runnable calculations, inputs with sources and ranges, CSV results and plots alongside the project. Label measured, simulated and estimated results. Use device models where credible and document model gaps.
+
+- Sweep 0.1, 1, 10, 100, 300, 500, 1k, 10k and 100k lux as illustrative scene illumination. Include dark, midtone and bright diffuse targets, LED and daylight spectra, backlighting, shadows, 100/120 Hz flicker and bright-to-dark transitions. Model reflected scene radiance, lens transmission, f-number, focus, field angle, vignetting and spectral responsivity. Do not equate scene lux to sensor lux or assume one universal lux-to-amp conversion.
+- Compute per-pixel photocurrent, total node capacitance, reset residual, effective threshold excursion, leakage and noise. For constant net current use IAF charge C ΔV and firing interval C ΔV/I plus measured or modeled dead time. Solve LIF with voltage-dependent loss and check unreachable thresholds. Include finite shunt resistance in both models. Sweep comparator offset, bias, delay, MOSFET leakage, reset timing, board leakage, temperature, rail and component tolerances. Evaluate probe loading separately.
+- Report first spike latency, pulses per 100 ms, distinguishable contrast, zero-count pixels, saturation, recovery, mismatch and achievable update rate. Simulate representative 4×6 scenes and compare count versus interval decoding. Include calibration limitations and SNN spike timing.
+- Estimate dark, typical and saturated power across all 24 channels including reference, static currents, switching, reset, connector/cable load and optional interface. Report GIGA power separately. Compare IAF and LIF at matched image quality. Choose values from sensitivity sweeps and identify fallback component populations.
+- Check startup, brownout, stuck outputs, oscillation, simultaneous firing, supply coupling, threshold drift, missing daughterboard, unpowered receiver, backfeeding, GIGA ADC sampling limits and input voltage margins. Separate ADC detection from digital interrupt compatibility.
+
+## Review and sensor protection
+
+- Produce a ranked failure table with causes, detection, mitigation and residual risk. Include reversed connectors, footprint mirroring, optical clipping, humidity, shorts and damage during assembly.
+- Define a sensor-free bring-up plan using a passive dummy connector fixture with representative capacitance, shunt resistance and known current injection. Specify numeric pass limits derived from the design for rails, pad voltages, current limits, reset, leakage, crosstalk and all 24 readout channels before attaching the sensor module. Then plan dark, flat-field, asymmetric chart and indoor/outdoor tests. Never claim physical tests were performed.
+- Run native ERC and DRC where available, verify zero unrouted nets, compare schematic and PCB pin connectivity, inspect both mating orientations and mechanical clearances. Document all exceptions and unavailable checks. Save review images, calculation summary and unresolved risks. Continue independent tasks if blocked. Leave uncertain geometry explicitly provisional and request review before treating it as final.
+
+## Required BOM and mechanical deliverables
+
+- Export separate daughterboard, mainboard and test fixture BOMs plus a consolidated purchasing CSV. Include reference designators, fitted and DNP quantities, ratings/tolerances, package, manufacturer and exact MPN, supplier SKU/link, dated stock and unit price, currency, MOQ, extended cost and reviewed substitutes. Include mating pairs, cables, optics, lock ring, screws, spacers and print costs. Separate reusable cost from per-revision cost. Reconcile against final native designs. Flag missing prices and unverified parts.
+- Select an exact adjustable commercial threaded holder with mechanical focus lock. Verify its opening clears all 24 packages and its travel reaches focus without touching the window. Prefer direct screw mounting on the daughterboard. Check sensor plane height and wire/connector clearance.
+- If a bracket is necessary, create editable parametric CAD, STEP, printable STL and dimensioned assembly instructions with print material, orientation, tolerances, hardware and light sealing. Use a commercial threaded barrel or insert. Check CAD interference through full focus range, mesh validity and fastener access. Provide a dummy fit check before installing the real sensor. Document why no bracket is needed if direct mounting works.

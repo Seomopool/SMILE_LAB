@@ -12,3 +12,14 @@ Even sensors, J1 board-edge row:            Odd sensors, J1 inner row:
   J1 20 GND       -> GND                      J1 19 VTH       -> Keithley only
 Never connect GIGA 3.3 V or 5 V to the board.
 Upload: arduino-cli compile -u -b arduino:mbed_giga:giga -p /dev/ttyACM0 giga_nanoeye   (stop live.py first)
+
+Adaptive sampling (16 channels, raw ADC over USB)
+At boot the GIGA benchmarks 256 scans and selects the fastest listed period
+that fits the estimate plus margin. Two consecutive overloaded blocks slow
+the ticker one step. Reboot to recalibrate. The 62,500 scans/s ceiling is
+a protocol limit for the available integer periods, not a measured speed.
+From 04_nanoeye run python3 giga.py 0.9 for a 0.9 V circuit, or
+python3 live.py --source giga --vcc 0.9. Check rate, missed and lost.
+Rate is scheduled scans/s per channel. A clean USB stream can still miss
+pulses between scans. For direct comparator reset, compare counts against
+a scope and check the shortest time above 0.7 x VCC under actual ADC load.

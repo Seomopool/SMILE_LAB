@@ -1,0 +1,8 @@
+BUILD_CAPTURE 960 intact SRAM records, no RF
+BUILD_CAPTURE Rejected capture after short fault
+BUILD_CAPTURE Rejected capture after gap fault
+FACTORY_FTM Mailbox static enable verified
+FACTORY_FTM Configured device unchanged
+BUILD_NFC 30 reports, first settling, final 72 bpm, 0 BLE sends, 30 NFC writes
+BUILD_SOLAR 15 reports, first settling, final 72 bpm, 45 BLE sends, 0 NFC writes
+PASS. ARM reset and interrupt code with injected clock, GPIO/I2C, ADC and radio events. HEX matches ELF. No physical timing or RF test.

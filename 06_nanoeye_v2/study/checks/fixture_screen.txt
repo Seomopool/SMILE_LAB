@@ -1,0 +1,9 @@
+TEST24   A    16 lanes   95.96 Hz   five simulated cases passed
+TEST24   B    16 lanes   95.96 Hz   five simulated cases passed
+TEST24   C    24 lanes   95.96 Hz   five simulated cases passed
+TEST24   D    24 lanes   179.81 Hz   five simulated cases passed
+TEST24   E    16 lanes   95.96 Hz   five simulated cases passed
+TEST24   F    16 lanes   95.96 Hz   five simulated cases passed
+TEST24   G    16 lanes   95.96 Hz   five simulated cases passed
+TEST24   H    16 lanes   179.81 Hz   five simulated cases passed
+TEST24   I    16 lanes   46.68 Hz   five simulated cases passed

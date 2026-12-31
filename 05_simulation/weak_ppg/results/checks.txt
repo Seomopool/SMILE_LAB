@@ -1,0 +1,17 @@
+TI SBOM496
+v(ref) = 8.050804e-01
+v(tia) = 1.203237e+00
+v(gain) = 8.051467e-01
+v(ppg) = 8.051407e-01
+v(base) = 8.049997e-01
+i(vdd) = -5.64697e-06
+onoise_total = 1.250693e-04
+Shot RMS at comparator (V) 0.000325969
+Combined RMS estimate (V) 0.000349139
+Rising edges in 5 s at offset -15 mV = 6
+Rising edges in 5 s at offset +0 mV = 6
+Rising edges in 5 s at offset +15 mV = 6
+flicker: rising edges 0, max abs input 0.279 mV
+shadow: rising edges 7, max abs input 309.044 mV
+step: rising edges 1, max abs input 509.754 mV
+5% step: last excursion outside ±8.5 mV at +3.897 s, min U1B 0.0000 V

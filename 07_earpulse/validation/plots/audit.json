@@ -1,0 +1,42 @@
+[
+  {
+    "board": "Eye",
+    "x2_pads": 46,
+    "holes": 13,
+    "nominal_paste_flashes": 44,
+    "plots": 9,
+    "profile": "pass",
+    "xy": "pass",
+    "NFC_paste": 44,
+    "PV_paste": 44
+  },
+  {
+    "board": "Link",
+    "x2_pads": 130,
+    "holes": 38,
+    "nominal_paste_flashes": 110,
+    "plots": 10,
+    "profile": "pass",
+    "xy": "pass",
+    "NFC_paste": 106,
+    "PV_paste": 88
+  },
+  {
+    "board": "Sun",
+    "x2_pads": 52,
+    "holes": 19,
+    "nominal_paste_flashes": 48,
+    "plots": 8,
+    "profile": "pass",
+    "xy": "pass"
+  },
+  {
+    "board": "Loop",
+    "x2_pads": 2,
+    "holes": 2,
+    "nominal_paste_flashes": 0,
+    "plots": 7,
+    "profile": "pass",
+    "xy": "pass"
+  }
+]

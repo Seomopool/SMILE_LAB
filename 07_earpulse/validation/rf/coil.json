@@ -1,0 +1,12 @@
+{
+  "turns": 9,
+  "outer_mm": 24.75,
+  "inner_mm": 17.05,
+  "trace_length_mm": 754.6426,
+  "Rdc_35um_copper_excl_vias_ohm": 1.4868616143366788,
+  "Mohan_uH": 3.3188193545519225,
+  "strip_approx_uH": 3.237688916728187,
+  "C_total_pF": 41.508522040884394,
+  "C_extra_beyond_IC_pF": 13.008522040884394,
+  "C_stray_for_6p8_pF": 6.208522040884394
+}

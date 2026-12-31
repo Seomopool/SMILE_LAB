@@ -1,0 +1,29 @@
+Item,NFC_qty,PV_qty,Specification,Notes
+Eye PCB,2,2,16 x 16 mm 0.8 mm FR4 2 layer,Double-sided assembly
+Link PCB,1,1,27 x 33 mm 1.0 mm FR4 4 layer,Use the correct variant BOM and paste
+Loop PCB,1,0,26 x 26 mm 0.6 mm FR4 2 layer,35 um finished external Cu assumed for Rdc
+Sun PCB,0,1,20 x 18 mm 0.8 mm FR4 2 layer,Exposed pad QFN
+Panel,0,1,AnySolar KXOB25-05X3F-TB,Verify sunlight I-V curve and dimensions against tray
+Storage,0,2,CAP-XX GA109F 170 mF nominal 2.5 V each,Characterize and match before wiring each in series
+Filter,1,1,8 x 8 x 0.2 mm broadband OD 2 film or calibrated equivalent,Choose optical density to match measured photocurrents
+Extra optical attenuation,optional,optional,Neutral-density film small swatches,Check transmission over visible and near infrared
+Sample,1,1,17 x 19 mm inert transmissive coupon,Thickness equals gap minus 0.4 mm
+Eye cable,2,2,Four flexible conductors per cable 0.38 mm OD max for CAD route,Start with 120 mm per conductor then trim and strain relieve
+Loop leads,1,0,Pair of insulated flexible leads 0.4 mm OD max,About 22 to 25 mm each and retune once fixed
+Sun harness,0,1,Insulated flexible conductors 0.4 mm OD max,Two to Link two to panel three to storage plus midpoint jumper
+Jaw set,1,1,Tissue_jaw and Window_reference_jaw,Opaque material for bench use
+Cover,2,2,Eye_lid_2x,Print two
+Spacer,1,1,Gap_5mm,3 or 8 mm alternative for loose optical fixture
+Tray,1,0,NFC_carrier,Use nonconductive stock
+Tray,0,1,Solar_carrier,Use nonconductive stock
+Tray,0,1,Storage_carrier,Check actual terminal position
+Adapter,1,0,NFC_backplate,Optional assembled mockup
+Adapter,0,1,PV_backplate,Optional assembled mockup
+Screw,2,2,M2 x 17 mm nylon threaded length for 5 mm tag,Without adapter use gap + 10 mm length including clearance to trim
+Nut,2,2,Matching M2 nylon hex 4 mm flats by 1.6 mm tall,Check actual hardware fit
+Adhesive,as needed,as needed,Nonconductive thin transfer films 0.1 to 0.2 mm,Keep away from windows electrodes and high impedance nodes
+Bench tool,shared,shared,2.2 V target sensing SWD probe with five pogo contacts,VTref input only
+Bench tool,shared,shared,Isolated adjustable current limited supply and high impedance meter,No external power when either harvest path is live
+Bench tool,shared,shared,Amplitude modulated lamp and stable DC lamp or 10 pF C0G injection capacitor,Remove injection capacitor after electrical verification
+Bench tool,1,0,ISO 15693 NFC-V reader and loosely coupled impedance probe,Continuous RF field and real read test
+Bench tool,0,1,PV source emulator or lit panel plus two independent voltage channels,Monitor each capacitor in addition to the total voltage

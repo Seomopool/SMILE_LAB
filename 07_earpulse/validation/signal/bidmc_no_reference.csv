@@ -1,0 +1,4 @@
+group,records,seconds,reports,coverage_pct,median_error,mae,within3_all_pct,bad10
+development,10,4680,3973,84.89,0.0,0.674,83.27,4
+held_out,43,20120,13530,67.25,1.0,1.737,60.86,354
+all,53,24800,17503,70.58,1.0,1.496,65.09,358

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>hardware/Loop/Loop.kicad_sch</source>
+    <date>2026-12-31T02:07:09</date>
+    <tool>Eeschema 10.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>EarPulse  /  NFC loop    ·    single copper winding</title>
+        <company/>
+        <rev>A1</rev>
+        <date/>
+        <source>Loop.kicad_sch</source>
+        <comment number="1" value="Research prototype     |     Bench review only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>A-B</value>
+      <footprint>EP:P2</footprint>
+      <fields>
+        <field name="Footprint">EP:P2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="EP" part="Loop_J1" description=""/>
+      <property name="Sheetname" value="Loop"/>
+      <property name="Sheetfile" value="Loop.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2c4c35a8-0905-5c32-a139-5b8336878c69</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="EP" part="Loop_J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">A-B</field>
+        <field name="Footprint">EP:P2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="WIND" type="passive"/>
+        <pin num="2" name="WIND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="EP">
+      <uri>${KIPRJMOD}/EP.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/WIND" class="Default">
+      <node ref="J1" pin="1" pinfunction="WIND_1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="WIND_2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

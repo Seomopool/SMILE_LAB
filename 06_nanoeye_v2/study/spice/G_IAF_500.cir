@@ -1,0 +1,36 @@
+NE2 r12 G_IAF_500  topological macro only  no vendor power or delay model
+* Optical current is positive INTO the membrane. Supply IQ handled separately.
+VDD vdd 0 1.2
+VREF vth 0 0.034951456311
+IPH 0 m 6.90501509717e-09
+IB m 0 40p
+RS m 0 50000000
+CM m 0 1093.750000p ic=0
+CKICK q m 1.25p
+* TLV3691 functional Schmitt behavior and lossless matched-delay line
+SCOMP vdd state m vth CMP
+.model CMP sw(ron=1 roff=1e14 vt=0 vh=8.5m)
+Rpull state 0 10Meg
+EBUF source 0 state 0 2
+Rsource source send 1k
+TDELAY send 0 delayed 0 Z0=1k TD=40u
+Rterm delayed 0 1k
+BOUT d 0 V=min(1.2,max(0,v(delayed)))
+Rdrive d q 2k
+CQ q 0 15p
+RISOL q out 1k
+CLOAD out 0 12p
+* TMUX1101 surrogate  resistor plus switch
+SRESET m drain q 0 SW
+.model SW sw(ron=70 roff=1e14 vt=0.6 vh=0.02)
+RLIMIT drain 0 220
+.options gmin=1e-15 reltol=0.00003 abstol=2e-15 vntol=1e-7 chgtol=1e-17 method=gear
+.tran 5u 0.02559072901 0 5u uic
+.measure tran peak MAX v(m)
+.measure tran low MIN v(m)
+.measure tran maximum_out MAX v(out)
+.measure tran reset_peak MAX v(drain)
+.measure tran tfirst WHEN v(out)=0.6 RISE=1
+.measure tran cycle TRIG v(out) VAL=0.6 RISE=2 TARG v(out) VAL=0.6 RISE=3
+.measure tran width TRIG v(out) VAL=0.6 RISE=1 TARG v(out) VAL=0.6 FALL=1
+.end

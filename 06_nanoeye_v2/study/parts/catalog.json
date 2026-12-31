@@ -1,0 +1,184 @@
+{
+  "TLV3691IDCKR": [
+    "C180352",
+    "TI(德州仪器)",
+    "SC-70-5_L2.1-W1.3-P0.65-LS2.1-BR",
+    "Number of Channels:Single-channel Vos - Input Offset Voltage:3mV Ib - Input Bias Current:30pA Propagation Delay Time:24us Input Hysteresis Voltage (Vhys):17mV Common Mode Rejection Ratio(CMRR):- Output Type:Push-pull Output Mode:CMOS Rail to Rail:Rail-to-",
+    "https://www.ti.com/cn/lit/ds/symlink/tlv3691.pdf"
+  ],
+  "TMUX1101DCKR": [
+    "C2673506",
+    "TI(德州仪器)",
+    "SC-70-5_L2.0-W1.3-P0.65-LS2.1-BL",
+    "Switch Circuit:1:1 Number of Channels:1 Ron:1.8Ω Voltage - Supply:1.08V~5.5V Voltage - Supply:1.08V~5.5V Con:17pF Turn-on time:- Turn-off time:- Bandwidth:300MHz Operating Temperature:-40℃~+125℃ Operating Temperature:-40℃~+125℃ Propagation Delay (tpd):- F",
+    "https://www.ti.com/cn/lit/ds/symlink/tmux1102.pdf"
+  ],
+  "SFH 2704": [
+    "C27316962",
+    "",
+    "LED-SMD_L2.0-W1.8_SFH-2704",
+    "",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20241025/7846A9F41593020382CF2653361EA0CB.pdf"
+  ],
+  "VEMD4010X01": [
+    "C3211077",
+    "VISHAY(威世)",
+    "LED-SMD_L2.0-W1.3_VEMD4010",
+    "Voltage - DC Reverse(Vr):20V Viewing Angle:±55° Peak Wavelength:910nm Spectral Range:550nm~1040nm Spectral Range:550nm~1040nm Dark Current:3nA Operating Temperature:-40℃~+110℃ Operating Temperature:-40℃~+110℃ Pd - Power Dissipation:- Channels:- ",
+    "https://item.szlcsc.com/datasheet/VEMD4010X01/3774093.html"
+  ],
+  "SN74LXC8T245PWR": [
+    "C4363995",
+    "TI(德州仪器)",
+    "TSSOP-24_L7.8-W4.4-P0.65-LS6.4-BL_1",
+    "Channel Type:Bidirectional Data Rate:420Mbps Voltage - Supply(VCCA):1.1V~5.5V Voltage - Supply(VCCA):1.1V~5.5V Voltage - Supply(VCCB):1.1V~5.5V Voltage - Supply(VCCB):1.1V~5.5V Number of Elements:1 Number of Circuits:8 Output Type:Tri-State Operating Temp",
+    "https://www.ti.com/cn/lit/ds/symlink/sn74lxc8t245.pdf"
+  ],
+  "GRM1885C1H102JA01D": [
+    "C77026",
+    "muRata(村田)",
+    "C0603",
+    "Capacitance: Tolerance:±5% Tolerance:±5% Voltage Rated: Temperature Coefficient: ",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200305/C490387_23319AE8C154DEB24C505E6C82A8106A.pdf"
+  ],
+  "CL10B104KB8NNNC": [
+    "C1591",
+    "SAMSUNG(三星)",
+    "C0603",
+    "Capacitance:100nF Tolerance:±10% Tolerance:±10% Voltage Rating:50V Temperature Coefficient:X7R ",
+    "https://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html"
+  ],
+  "CL21A106KPFNNNE": [
+    "C17024",
+    "SAMSUNG(三星)",
+    "C0805",
+    "Capacitance:10uF Tolerance:±10% Tolerance:±10% Voltage Rating:10V Temperature Coefficient:X5R ",
+    "https://item.szlcsc.com/datasheet/CL21A106KPFNNNE/17708.html"
+  ],
+  "GRM1885C1H750JA01D": [
+    "C426100",
+    "muRata(村田)",
+    "C0603",
+    "Capacitance:75pF Tolerance:±5% Tolerance:±5% Voltage Rating:50V Temperature Coefficient:C0G ",
+    "https://item.szlcsc.com/datasheet/GRM1885C1H750JA01D/419774.html"
+  ],
+  "RC0603FR-0710ML": [
+    "C114606",
+    "YAGEO(国巨)",
+    "R0603",
+    "Type:Thick Film Resistor Resistance:10MΩ Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0603FR-0710ML/115850.html"
+  ],
+  "RC0603FR-07300KL": [
+    "C114667",
+    "YAGEO(国巨)",
+    "R0603",
+    "Type:Thick Film Resistor Resistance:300kΩ Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0603FR-07300KL/115911.html"
+  ],
+  "RC0603FR-071KL": [
+    "C22548",
+    "YAGEO(国巨)",
+    "R0603",
+    "Type:Thick Film Resistor Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0603FR-071KL/23274.html"
+  ],
+  "RC0603FR-071ML": [
+    "C105578",
+    "YAGEO(国巨)",
+    "R0603",
+    "Type:Thick Film Resistor Resistance:1MΩ Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0603FR-071ML/106793.html"
+  ],
+  "RC0805JR-07100ML": [
+    "C137480",
+    "YAGEO(国巨)",
+    "R0805",
+    "Type:Thick Film Resistor Resistance: Tolerance:±5% Tolerance:±5% Power(Watts):125mW Voltage-Supply(Max):150V Temperature Coefficient:±300ppm/℃ Temperature Coefficient:±300ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0805JR-07100ML/148796.html"
+  ],
+  "RC0603FR-07220RL": [
+    "C107696",
+    "YAGEO(国巨)",
+    "R0603",
+    "Type:Thick Film Resistor Resistance:220Ω Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0603FR-07220RL/108915.html"
+  ],
+  "RC0805JR-0751ML": [
+    "C483182",
+    "YAGEO(国巨)",
+    "R0805",
+    "Type:Thick Film Resistor Resistance: Tolerance:±5% Tolerance:±5% Power(Watts):125mW Voltage-Supply(Max):150V Temperature Coefficient:±300ppm/℃ Temperature Coefficient:±300ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃ ",
+    "https://item.szlcsc.com/datasheet/RC0805JR-0751ML/491043.html"
+  ],
+  "TSW-114-07-G-S": [
+    "C7075138",
+    "SAMTEC",
+    "HDR-TH_14P-P2.54-V-M",
+    "Pin Structure:1x14P Pitch:2.54mm Circluar Pins/Square Pins:Square pin Mounting Type:Through Hole Number of Rows:1 Number of Pins:14P Length of Mating Pin:5.84mm Insulation Height:2.54mm Length of End Connection Pin:2.54mm Contact Material:Phosphor Bronze ",
+    "https://item.szlcsc.com/datasheet/TSW-114-07-G-S/8041752.html"
+  ],
+  "TSW-115-07-G-S": [
+    "C5967976",
+    "SAMTEC",
+    "HDR-TH_15P-P2.54-V-M_3",
+    "Pitch:2.54mm Mounting Type:Through Hole Number of Rows:1 Number of Pins:15P Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:-55℃~+125℃ Operating Temperature:-55℃~+125℃ Color:Black ",
+    "https://item.szlcsc.com/datasheet/TSW-115-07-G-S/6906053.html"
+  ],
+  "SSW-114-01-G-S": [
+    "C6825922",
+    "SAMTEC",
+    "HDR-TH_14P-P2.54-V-M_SSW-114-24-G-S",
+    "Holes Structure:1x14P Pitch:2.54mm Row Spacing:- Circular Hole / Square Hole:Square Hole Mounting Type:Through Hole Number of Rows:1 Number of Positions:14P Current Rating:4.7A Voltage Rating (Max):655V Holes Direction:Top Insulation Height:8.51mm Contact",
+    "https://item.szlcsc.com/datasheet/SSW-114-01-G-S/7787951.html"
+  ],
+  "SSW-115-01-G-S": [
+    "C6501666",
+    "SAMTEC",
+    "HDR-TH_SSW-115-22-F-S",
+    "Holes Structure:1x15P Pitch:2.54mm Circular Hole / Square Hole:Square Hole Mounting Type:Through Hole Number of Rows:1 Number of Positions:15P Current Rating:4.7A Voltage Rating (Max):655V Holes Direction:Top Insulation Height:8.51mm Contact Material:Phos",
+    "https://item.szlcsc.com/datasheet/SSW-115-01-G-S/7454856.html"
+  ],
+  "TSW-102-07-G-S": [
+    "C7402729",
+    "SAMTEC",
+    "HDR-TH_2P-P2.54-V-M",
+    "Pin Structure:1x2P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Pin Header Mounting Type:Through Hole Number of Rows:1 Number of Pins:2P Length of Mating Pin:5.84mm Insulation Height:2.54mm Length of End Connection Pin:2.54mm Contact Material:Phos",
+    "https://item.szlcsc.com/datasheet/TSW-102-07-G-S/8374910.html"
+  ],
+  "GRM1885C1H471JA01D": [
+    "C85979",
+    "muRata(村田)",
+    "C0603",
+    "Capacitance: Tolerance:±5% Tolerance:±5% Voltage Rated: Temperature Coefficient: ",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200305/C490387_23319AE8C154DEB24C505E6C82A8106A.pdf"
+  ],
+  "RC0603FR-07200KL": [
+    "C105574",
+    "YAGEO(国巨)",
+    "R0603",
+    "Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃ ",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20180821/C275644_0D56F95EFF785E7D9A1FEF436B37DA78.pdf"
+  ],
+  "GRM1885C1H221JA01D": [
+    "C77032",
+    "muRata(村田)",
+    "C0603",
+    "Capacitance: Tolerance:±5% Tolerance:±5% Voltage Rated: Temperature Coefficient: ",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200305/C490387_23319AE8C154DEB24C505E6C82A8106A.pdf"
+  ],
+  "GRM1885C1H222JA01D": [
+    "C77033",
+    "muRata(村田)",
+    "C0603",
+    "Capacitance: Tolerance:±5% Tolerance:±5% Voltage Rated: Temperature Coefficient: ",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200305/C490387_23319AE8C154DEB24C505E6C82A8106A.pdf"
+  ],
+  "CC0603KRX7R9BB104": [
+    "C14663",
+    "YAGEO(国巨)",
+    "C0603",
+    "Capacitance:100nF Tolerance:±10% Tolerance:±10% Voltage Rating:50V Temperature Coefficient:X7R ",
+    "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html"
+  ]
+}

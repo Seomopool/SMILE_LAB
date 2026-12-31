@@ -1,0 +1,4 @@
+variant,plastic_solid_cm3,nominal_board_cm3,assumed_plastic_g_cm3,assumed_board_g_cm3,partial_mass_g
+clip,4.962,0.4096,1.2,1.85,6.71
+NFC,9.1465,1.7062,1.2,1.85,14.13
+PV,13.2739,1.5886,1.2,1.85,18.87

@@ -1,0 +1,2 @@
+(sym_lib_table
+  (lib (name "EP")(type "KiCad")(uri "${KIPRJMOD}/EP.kicad_sym")(options "")(descr "EarPulse local library")))

@@ -1,0 +1,5 @@
+Arduino mbed_giga 4.6.0 variant.cpp SHA256 1838ae3b2cd3cef16c93e6b749ea15d82d0660ba9c7a5d863a5f2a7749244a1b
+Verified 160 paths from scene and diode through PCB, dummy, translator, GPIO.
+Host C++ pack24 passed 4178 single-bit, full-port and random tests.
+Bench decoder passed. All 9 options, partial highs, simultaneous and independent edges, invalid streams, overflow, gap and spare-input detection.
+Software only. Delay, amplitude and dropped pulses before the GPIO were not measured.

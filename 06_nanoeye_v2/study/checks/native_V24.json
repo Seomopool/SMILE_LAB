@@ -1,0 +1,877 @@
+{
+ "board": "V24",
+ "drc": {
+  "executedAt": "2026-12-30T17:06:26.674Z",
+  "connectivityRefreshed": true,
+  "status": "passed",
+  "passed": true,
+  "violationsCount": 0,
+  "errorsCount": 0,
+  "warningsCount": 0,
+  "violationsReturned": 0,
+  "violations": [],
+  "errors": [],
+  "summary": {
+   "totalViolations": 0,
+   "errors": 0,
+   "warnings": 0,
+   "byRule": {},
+   "byCategory": {},
+   "bySeverity": {
+    "error": 0,
+    "warning": 0
+   },
+   "byLayer": {},
+   "topViolatedRules": []
+  },
+  "editorComparison": {
+   "editorApiQueried": false,
+   "checkErrorCount": 0,
+   "matched": null,
+   "ruleConfigName": "Prototype",
+   "note": "Editor live DRC query not available in connected version."
+  },
+  "capturedAt": "2026-12-30T17:06:26.674Z",
+  "durationMs": 1542,
+  "strict": true,
+  "warnings": []
+ },
+ "routing": {
+  "totalNets": 25,
+  "routedNets": 25,
+  "unroutedNets": 0,
+  "completionPercent": 100,
+  "unroutedNetNames": [],
+  "netNames": [
+   "GND",
+   "M12",
+   "M08",
+   "M04",
+   "M03",
+   "M20",
+   "M16",
+   "M01",
+   "M02",
+   "M05",
+   "M06",
+   "M09",
+   "M10",
+   "M13",
+   "M14",
+   "M17",
+   "M18",
+   "M21",
+   "M22",
+   "M07",
+   "M11",
+   "M15",
+   "M19",
+   "M23",
+   "M24"
+  ],
+  "netLengths": {
+   "GND": 4837.044527,
+   "M12": 574.291566,
+   "M08": 603.645273,
+   "M04": 660.721952,
+   "M03": 797.609951,
+   "M20": 674.443526,
+   "M16": 621.139969,
+   "M01": 632.651314,
+   "M02": 670.902216,
+   "M05": 550.881423,
+   "M06": 639.917733,
+   "M09": 495.435512,
+   "M10": 618.274138,
+   "M13": 479.127902,
+   "M14": 597.517929,
+   "M17": 508.481604,
+   "M18": 716.119856,
+   "M21": 565.558285,
+   "M22": 743.95871,
+   "M07": 764.994712,
+   "M11": 735.87278,
+   "M15": 683.456622,
+   "M19": 761.964973,
+   "M23": 751.273136,
+   "M24": 729.165955
+  },
+  "netLengthUnit": "mil"
+ },
+ "stackup": [
+  {
+   "layerId": 3,
+   "layerName": "Top Silkscreen Layer",
+   "layerType": "TOP_SILK",
+   "kind": "other",
+   "material": null,
+   "thickness": 0,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1
+  },
+  {
+   "layerId": 7,
+   "layerName": "Top Paste Mask Layer",
+   "layerType": "TOP_PASTE_MASK",
+   "kind": "other",
+   "material": null,
+   "thickness": 0,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 2
+  },
+  {
+   "layerId": 5,
+   "layerName": "Top Solder Mask Layer",
+   "layerType": "TOP_SOLDER_MASK",
+   "kind": "other",
+   "material": "",
+   "thickness": 0.394,
+   "permittivity": 3.3,
+   "lossTangent": 0.02,
+   "isKeepIsland": true,
+   "zIndex": 3
+  },
+  {
+   "layerId": 1,
+   "layerName": "Top Layer",
+   "layerType": "TOP",
+   "kind": "copper",
+   "material": null,
+   "thickness": 1.379,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1000
+  },
+  {
+   "layerId": 361,
+   "layerName": "Dielectric1",
+   "layerType": "SUBSTRATE",
+   "kind": "dielectric",
+   "material": "FR4",
+   "thickness": 7.874,
+   "permittivity": 4.5,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1001
+  },
+  {
+   "layerId": 15,
+   "layerName": "Inner1",
+   "layerType": "SIGNAL",
+   "kind": "copper",
+   "material": null,
+   "thickness": 1.3779999999999997,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1002
+  },
+  {
+   "layerId": 362,
+   "layerName": "Dielectric2",
+   "layerType": "SUBSTRATE",
+   "kind": "dielectric",
+   "material": "FR4",
+   "thickness": 40.9449,
+   "permittivity": 4.5,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1003
+  },
+  {
+   "layerId": 16,
+   "layerName": "Inner2",
+   "layerType": "SIGNAL",
+   "kind": "copper",
+   "material": null,
+   "thickness": 1.3779999999999997,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1004
+  },
+  {
+   "layerId": 363,
+   "layerName": "Dielectric3",
+   "layerType": "SUBSTRATE",
+   "kind": "dielectric",
+   "material": "FR4",
+   "thickness": 7.874,
+   "permittivity": 4.5,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 1005
+  },
+  {
+   "layerId": 2,
+   "layerName": "Bottom Layer",
+   "layerType": "BOTTOM",
+   "kind": "copper",
+   "material": null,
+   "thickness": 1.3779999999999997,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 9000
+  },
+  {
+   "layerId": 6,
+   "layerName": "Bottom Solder Mask Layer",
+   "layerType": "BOT_SOLDER_MASK",
+   "kind": "other",
+   "material": "",
+   "thickness": 0.394,
+   "permittivity": 3.3,
+   "lossTangent": 0.02,
+   "isKeepIsland": true,
+   "zIndex": 10000
+  },
+  {
+   "layerId": 8,
+   "layerName": "Bottom Paste Mask Layer",
+   "layerType": "BOT_PASTE_MASK",
+   "kind": "other",
+   "material": null,
+   "thickness": 0,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 10001
+  },
+  {
+   "layerId": 4,
+   "layerName": "Bottom Silkscreen Layer",
+   "layerType": "BOT_SILK",
+   "kind": "other",
+   "material": null,
+   "thickness": 0,
+   "permittivity": 0,
+   "lossTangent": 0,
+   "isKeepIsland": true,
+   "zIndex": 10002
+  }
+ ],
+ "pads": [
+  [
+   "J1",
+   "1",
+   "GND",
+   -629.9,
+   650,
+   12
+  ],
+  [
+   "J1",
+   "2",
+   "M01",
+   -629.9,
+   550,
+   12
+  ],
+  [
+   "J1",
+   "3",
+   "M02",
+   -629.9,
+   450,
+   12
+  ],
+  [
+   "J1",
+   "4",
+   "M05",
+   -629.9,
+   350,
+   12
+  ],
+  [
+   "J1",
+   "5",
+   "M06",
+   -629.9,
+   250,
+   12
+  ],
+  [
+   "J1",
+   "6",
+   "M09",
+   -629.9,
+   150,
+   12
+  ],
+  [
+   "J1",
+   "7",
+   "M10",
+   -629.9,
+   50,
+   12
+  ],
+  [
+   "J1",
+   "8",
+   "M13",
+   -629.9,
+   -50,
+   12
+  ],
+  [
+   "J1",
+   "9",
+   "M14",
+   -629.9,
+   -150,
+   12
+  ],
+  [
+   "J1",
+   "10",
+   "M17",
+   -629.9,
+   -250,
+   12
+  ],
+  [
+   "J1",
+   "11",
+   "M18",
+   -629.9,
+   -350,
+   12
+  ],
+  [
+   "J1",
+   "12",
+   "M21",
+   -629.9,
+   -450,
+   12
+  ],
+  [
+   "J1",
+   "13",
+   "M22",
+   -629.9,
+   -550,
+   12
+  ],
+  [
+   "J1",
+   "14",
+   "GND",
+   -629.9,
+   -650,
+   12
+  ],
+  [
+   "J2",
+   "1",
+   "GND",
+   629.9,
+   650,
+   12
+  ],
+  [
+   "J2",
+   "2",
+   "M03",
+   629.9,
+   550,
+   12
+  ],
+  [
+   "J2",
+   "3",
+   "M04",
+   629.9,
+   450,
+   12
+  ],
+  [
+   "J2",
+   "4",
+   "M07",
+   629.9,
+   350,
+   12
+  ],
+  [
+   "J2",
+   "5",
+   "M08",
+   629.9,
+   250,
+   12
+  ],
+  [
+   "J2",
+   "6",
+   "M11",
+   629.9,
+   150,
+   12
+  ],
+  [
+   "J2",
+   "7",
+   "M12",
+   629.9,
+   50,
+   12
+  ],
+  [
+   "J2",
+   "8",
+   "M15",
+   629.9,
+   -50,
+   12
+  ],
+  [
+   "J2",
+   "9",
+   "M16",
+   629.9,
+   -150,
+   12
+  ],
+  [
+   "J2",
+   "10",
+   "M19",
+   629.9,
+   -250,
+   12
+  ],
+  [
+   "J2",
+   "11",
+   "M20",
+   629.9,
+   -350,
+   12
+  ],
+  [
+   "J2",
+   "12",
+   "M23",
+   629.9,
+   -450,
+   12
+  ],
+  [
+   "J2",
+   "13",
+   "M24",
+   629.9,
+   -550,
+   12
+  ],
+  [
+   "J2",
+   "14",
+   "GND",
+   629.9,
+   -650,
+   12
+  ],
+  [
+   "J2",
+   "15",
+   "GND",
+   629.9,
+   -750,
+   12
+  ],
+  [
+   "D1",
+   "1",
+   "M01",
+   -185,
+   155.5,
+   1
+  ],
+  [
+   "D1",
+   "2",
+   "GND",
+   -135.8,
+   155.5,
+   1
+  ],
+  [
+   "D2",
+   "1",
+   "M02",
+   -90.6,
+   155.5,
+   1
+  ],
+  [
+   "D2",
+   "2",
+   "GND",
+   -41.3,
+   155.5,
+   1
+  ],
+  [
+   "D3",
+   "1",
+   "M03",
+   3.9,
+   155.5,
+   1
+  ],
+  [
+   "D3",
+   "2",
+   "GND",
+   53.1,
+   155.5,
+   1
+  ],
+  [
+   "D4",
+   "1",
+   "M04",
+   98.4,
+   155.5,
+   1
+  ],
+  [
+   "D4",
+   "2",
+   "GND",
+   147.6,
+   155.5,
+   1
+  ],
+  [
+   "D5",
+   "1",
+   "M05",
+   -185,
+   96.5,
+   1
+  ],
+  [
+   "D5",
+   "2",
+   "GND",
+   -135.8,
+   96.5,
+   1
+  ],
+  [
+   "D6",
+   "1",
+   "M06",
+   -90.6,
+   96.5,
+   1
+  ],
+  [
+   "D6",
+   "2",
+   "GND",
+   -41.3,
+   96.5,
+   1
+  ],
+  [
+   "D7",
+   "1",
+   "M07",
+   3.9,
+   96.5,
+   1
+  ],
+  [
+   "D7",
+   "2",
+   "GND",
+   53.1,
+   96.5,
+   1
+  ],
+  [
+   "D8",
+   "1",
+   "M08",
+   98.4,
+   96.5,
+   1
+  ],
+  [
+   "D8",
+   "2",
+   "GND",
+   147.6,
+   96.5,
+   1
+  ],
+  [
+   "D9",
+   "1",
+   "M09",
+   -185,
+   29.5,
+   1
+  ],
+  [
+   "D9",
+   "2",
+   "GND",
+   -135.8,
+   29.5,
+   1
+  ],
+  [
+   "D10",
+   "1",
+   "M10",
+   -90.6,
+   29.5,
+   1
+  ],
+  [
+   "D10",
+   "2",
+   "GND",
+   -41.3,
+   29.5,
+   1
+  ],
+  [
+   "D11",
+   "1",
+   "M11",
+   3.9,
+   29.5,
+   1
+  ],
+  [
+   "D11",
+   "2",
+   "GND",
+   53.1,
+   29.5,
+   1
+  ],
+  [
+   "D12",
+   "1",
+   "M12",
+   98.4,
+   29.5,
+   1
+  ],
+  [
+   "D12",
+   "2",
+   "GND",
+   147.6,
+   29.5,
+   1
+  ],
+  [
+   "D13",
+   "1",
+   "M13",
+   -185,
+   -29.5,
+   1
+  ],
+  [
+   "D13",
+   "2",
+   "GND",
+   -135.8,
+   -29.5,
+   1
+  ],
+  [
+   "D14",
+   "1",
+   "M14",
+   -90.6,
+   -29.5,
+   1
+  ],
+  [
+   "D14",
+   "2",
+   "GND",
+   -41.3,
+   -29.5,
+   1
+  ],
+  [
+   "D15",
+   "1",
+   "M15",
+   3.9,
+   -29.5,
+   1
+  ],
+  [
+   "D15",
+   "2",
+   "GND",
+   53.1,
+   -29.5,
+   1
+  ],
+  [
+   "D16",
+   "1",
+   "M16",
+   98.4,
+   -29.5,
+   1
+  ],
+  [
+   "D16",
+   "2",
+   "GND",
+   147.6,
+   -29.5,
+   1
+  ],
+  [
+   "D17",
+   "1",
+   "M17",
+   -185,
+   -96.5,
+   1
+  ],
+  [
+   "D17",
+   "2",
+   "GND",
+   -135.8,
+   -96.5,
+   1
+  ],
+  [
+   "D18",
+   "1",
+   "M18",
+   -90.6,
+   -96.5,
+   1
+  ],
+  [
+   "D18",
+   "2",
+   "GND",
+   -41.3,
+   -96.5,
+   1
+  ],
+  [
+   "D19",
+   "1",
+   "M19",
+   3.9,
+   -96.5,
+   1
+  ],
+  [
+   "D19",
+   "2",
+   "GND",
+   53.1,
+   -96.5,
+   1
+  ],
+  [
+   "D20",
+   "1",
+   "M20",
+   98.4,
+   -96.5,
+   1
+  ],
+  [
+   "D20",
+   "2",
+   "GND",
+   147.6,
+   -96.5,
+   1
+  ],
+  [
+   "D21",
+   "1",
+   "M21",
+   -185,
+   -155.5,
+   1
+  ],
+  [
+   "D21",
+   "2",
+   "GND",
+   -135.8,
+   -155.5,
+   1
+  ],
+  [
+   "D22",
+   "1",
+   "M22",
+   -90.6,
+   -155.5,
+   1
+  ],
+  [
+   "D22",
+   "2",
+   "GND",
+   -41.3,
+   -155.5,
+   1
+  ],
+  [
+   "D23",
+   "1",
+   "M23",
+   3.9,
+   -155.5,
+   1
+  ],
+  [
+   "D23",
+   "2",
+   "GND",
+   53.1,
+   -155.5,
+   1
+  ],
+  [
+   "D24",
+   "1",
+   "M24",
+   98.4,
+   -155.5,
+   1
+  ],
+  [
+   "D24",
+   "2",
+   "GND",
+   147.6,
+   -155.5,
+   1
+  ]
+ ]
+}

@@ -1,0 +1,2 @@
+(fp_lib_table
+  (lib (name "EP")(type "KiCad")(uri "${KIPRJMOD}/EP.pretty")(options "")(descr "EarPulse local library")))
